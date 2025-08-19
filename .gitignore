@@ -1,0 +1,12 @@
+node_modules
+.DS_Store
+dist-ssr
+*.local
+yarn.lock
+yarn-error.log
+.vite
+.vscode
+.idea
+.dist
+dist
+h.zip
