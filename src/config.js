@@ -152,12 +152,12 @@ const config = {
 	//项目卡片 其中 字段"show"控制初始卡片的text是否展开
 	projectcards: [
 		{ go: "🚀 前往", img: "/img/boke.png", title: "博客", subtitle: "「一个沉默的人，在网上叭叭叭」", text: "为什么我的代码总想跑路（指报错）。 如何用 `console.log` 治愈焦虑。《论 git commit 写错名字的 7 种补救姿势》。我不是话多的人，但写博客时，连 `undefined` 都比我有输出。", url: "https://blog.csdn.net/luozaiyong?spm=1010.2135.3001.5343", show: false },
-		{ go: "📝 前往", img: "/img/about-cover.png", title: "简介", subtitle: "「在代码与沉默之间，写下自己」", text: `欢迎你来逛逛，我可以保证三件事:1. 不会弹出“您有 99+ 条未读消息”,2. 不会诱导你下载 App,3. 如果你笑了，那一定是我的错。`, url: "http://120.25.173.117/my/", show: false },
-		{ go: "🍨 前往", img: "/img/cyber-donation.png", title: "赛博要饭", subtitle: "赛博要饭-科技化缘 一码在手-天下我有", text: "这哪里是乞讨，分明是互联网时代的“云化缘”，扫码即功德，打赏即缘分。施主，随喜赞叹啊！", url: "http://120.25.173.117/sbyf/", show: false },
-		{ go: "👍 前往", img: "/img/feedback-cover.png", title: "意见反馈", subtitle: "「随便说，我记着呢」", text: "别紧张，这不是问卷调查，也不会弹出“满意度评分”。我只是真心想听你说点啥——比如“这网站好看”或者“这人怕不是个憨批”。随便写，我扛得住。反正我已经把“被吐槽”写进每日待办清单了。", url: "http://120.25.173.117/404/", show: false }
+		{ go: "📝 前往", img: "/img/about-cover.png", title: "简介", subtitle: "「在代码与沉默之间，写下自己」", text: `欢迎你来逛逛，我可以保证三件事:1. 不会弹出“您有 99+ 条未读消息”,2. 不会诱导你下载 App,3. 如果你笑了，那一定是我的错。`, url: "http://www.zaiyong.top/my/", show: false },
+		{ go: "🍨 前往", img: "/img/cyber-donation.png", title: "赛博要饭", subtitle: "赛博要饭-科技化缘 一码在手-天下我有", text: "这哪里是乞讨，分明是互联网时代的“云化缘”，扫码即功德，打赏即缘分。施主，随喜赞叹啊！", url: "http://www.zaiyong.top/sbyf/", show: false },
+		{ go: "👍 前往", img: "/img/feedback-cover.png", title: "留言板", subtitle: "「随便说，我记着呢」", text: "别紧张，这不是问卷调查，也不会弹出“满意度评分”。我只是真心想听你说点啥——比如“这网站好看”或者“这人怕不是个憨批”。随便写，我扛得住。反正我已经把“被吐槽”写进每日待办清单了。", url: "http://www.zaiyong.top/im/mess", show: false }
 	],
 	statement: [
-		"备案号：XXICP备123456789号",
+		"备案号：鄂ICP备2025142150号-1",
 		`Copyright © ${new Date().getFullYear()} Zaiyong Luo`
 	],
 }
