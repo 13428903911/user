@@ -141,7 +141,7 @@ import turntable from '../components/turntable.vue'
 
 
 // --- 响应式屏幕判断 ---
-const { xs, sm, md } = useDisplay()
+const { xs, sm, md,lg,xl  } = useDisplay()
 
 // --- 接收 props ---
 const props = defineProps({
@@ -251,6 +251,6 @@ onMounted(async () => {
 .card-img-xs { height: 180px; top: -8%; transform: translateZ(30px); }
 .card-img-sm { height: 250px; top: -6%; transform: translateZ(40px); }
 .card-img-md { height: 180px; top: -20%; transform: translateZ(45px); }
-.card-img-lg { height: 250px; top: -10%; transform: translateZ(50px); }
-.card-img-xl { height: 300px; top: -12%; transform: translateZ(60px); }
+.card-img-lg { height: 200px; top: -19%; transform: translateZ(50px); }
+.card-img-xl { height: 240px; top: -14%; transform: translateZ(60px); }
 </style>

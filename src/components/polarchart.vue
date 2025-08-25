@@ -80,10 +80,8 @@ function pieInner(d, rx, ry, h, ir) {
 
 // 百分比文本
 function getPercent(d) {
-  const angle = d.endAngle - d.startAngle
-  return angle > 0.2
-    ? `${Math.round(1000 * angle / (2 * Math.PI)) / 10}%`
-    : ''
+ const value = d.data.value
+  return value != null ? value.toString() : ''
 }
 
 // 过渡动画
@@ -309,7 +307,7 @@ onMounted(() => {
   setInterval(() => {
     const newData = data.value.map(d => ({
       ...d,
-      value: Math.ceil(1000 * Math.random())
+      value: Math.floor(66 + Math.random() * 21)
     }))
     Donut3D.transition('demoPie', newData, 112, 50, 20, 0.8)
   }, 4000)
