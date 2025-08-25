@@ -67,10 +67,9 @@
     </v-row>
 
     <!-- 项目卡片 -->
-    <v-chip class="mt-3 ml-3" prepend-icon="mdi-webhook" size="large" style="color: var(--leleo-vcard-color)">
+    <v-chip class="mt-3 ml-3 mb-9" prepend-icon="mdi-webhook" size="large" style="color: var(--leleo-vcard-color)">
       功能入口
     </v-chip>
-
     <v-container>
       <v-row>
         <v-col
@@ -79,19 +78,34 @@
           cols="6"
           md="4"
           lg="3"
-          :style="xs ? {'padding': '6px'} : {}"
+          :style="xs ? {'padding': '6px 6px 30px 6px'} : {'padding': '12px 12px 36px 12px'}"
+          style="position: relative;"
+          class="loop-list preserve-3d"
         >
-          <v-card>
+         <img
+            v-if="!xs && !sm"
+            :src="item.threeUrl"
+            :class="[
+              'card-img',
+              xs && 'card-img-xs',
+              sm && 'card-img-sm',
+              md && 'card-img-md',
+              lg && 'card-img-lg',
+              xl && 'card-img-xl'
+            ]"
+          />
+          <v-card class="preserve-3d">
             <v-img
               aspect-ratio="1.7778"
               :src="item.img"
               cover
-              :style="{ opacity: 0.8 }"
+              :style="{ opacity: (!xs && !sm) ? 0.3 : 0.78 }"
             ></v-img>
-            <v-card-title :style="xs ? {'font-size': '0.9rem', 'padding': '0.15rem 0.5rem'} : {'font-size': '1.1rem', 'padding': '0.2rem 0.8rem'}">
+            
+            <div class="card-title" :style="xs ? {'font-size': '0.9rem', 'padding': '0.15rem 0.5rem'} : {'font-size': '1.1rem', 'padding': '0.2rem 0.8rem'}">
               {{ item.title }}
-            </v-card-title>
-            <v-card-subtitle :style="xs ? {'font-size': '0.6rem', 'padding': '0.1rem 0.5rem'} : {'font-size': '0.8rem', 'padding': '0.15rem 0.6rem'}">
+            </div>
+            <v-card-subtitle class="card-subtitle" :style="xs ? {'font-size': '0.6rem', 'padding': '0.1rem 0.5rem'} : {'font-size': '0.8rem', 'padding': '0.15rem 0.6rem'}">
               {{ item.subtitle }}
             </v-card-subtitle>
 
@@ -105,9 +119,9 @@
             </v-card-actions>
 
             <v-expand-transition>
-              <div v-show="item.show">
+              <div v-show="item.show" class="preserve-3d">
                 <v-divider></v-divider>
-                <v-card-text :style="xs ? {'font-size': '0.7rem'} : {'overflow-wrap': 'break-word', 'word-break': 'break-all', 'white-space': 'normal'}">
+                <v-card-text class="card-text" :style="xs ? {'font-size': '0.7rem'} : {'overflow-wrap': 'break-word', 'word-break': 'break-all', 'white-space': 'normal'}">
                   {{ item.text }}
                 </v-card-text>
               </div>
@@ -124,6 +138,7 @@ import { ref, computed, onMounted, nextTick  } from 'vue'
 import { useDisplay } from 'vuetify'
 import typewriter from '../components/typewriter.vue'
 import turntable from '../components/turntable.vue'
+
 
 // --- 响应式屏幕判断 ---
 const { xs, sm, md } = useDisplay()
@@ -146,8 +161,7 @@ const searchEngines = [
   { title: 'Yandex', value: 'yandex' },
   { title: 'DuckDuckGo', value: 'duckduckgo' }
 ]
-const currentMood = ref('')
-const moodDate = ref('')
+const tiltCard = ref('')
 
 // --- 计算属性 ---
 const isUrl = computed(() => {
@@ -193,7 +207,16 @@ const isLikelyUrl = (input) => {
 
 
 // --- 生命周期 ---
-onMounted(() => {})
+onMounted(async () => {
+  if (!xs.value && !sm.value) {
+    setTimeout(() => {
+      VanillaTilt.init(document.querySelectorAll(".loop-list"), {
+        max: 30,        // 最大倾斜角度
+        speed: 3000,    // 倾斜动画速度
+      });
+    }, 1000);
+  }
+})
 </script>
 
 <style scoped>
@@ -207,4 +230,27 @@ onMounted(() => {})
   color: var(--leleo-vcard-color);
   overflow: hidden;
 }
+.preserve-3d{
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
+.card-img{
+  width: 100%;
+  height: 200px;
+  object-fit: scale-down;
+  position:absolute;
+  left: 0;
+  top:-20%;
+  z-index: 1;
+  transform: translateZ(50px);
+}
+.card-text,.card-subtitle,.card-title{
+  transform: translateZ(20px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.card-img-xs { height: 180px; top: -8%; transform: translateZ(30px); }
+.card-img-sm { height: 250px; top: -6%; transform: translateZ(40px); }
+.card-img-md { height: 180px; top: -20%; transform: translateZ(45px); }
+.card-img-lg { height: 250px; top: -10%; transform: translateZ(50px); }
+.card-img-xl { height: 300px; top: -12%; transform: translateZ(60px); }
 </style>

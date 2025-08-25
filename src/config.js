@@ -46,10 +46,19 @@ const config = {
 	},
 
 	//极坐标图数据
-	polarChart: {
-		skills: ['Vue.js', 'React', 'JavaScript', 'Node', 'three.js', 'uni-app', 'pinia', 'vuex', 'ts', 'html', 'css', 'sass'],
-		skillPoints: [85, 78, 88, 50, 60, 90, 70, 65, 72, 90, 80, 85],
-	},
+	polarChart:  [
+		{ label: 'Vue.js',color: "#d7de4d", value: 85 },
+    { label: 'React',color: "#008ee0", value: 88 },
+    { label: 'JavaScript',color: "#24d0ff", value: 50 },
+		{ label: 'Node', color: "#0320deff", value: 60 },
+		{ label: 'uni-app',color: "#03dea3",  value: 90 },
+		{ label: 'pinia',color: "#d7de4d",  value: 70 },
+		{ label: 'vuex',color: "#deab03ff",  value: 65 },
+		{ label: 'ts', color: "#4103deff", value: 72 },
+		{ label: 'html',color: "#de0369ff",  value: 90 },
+		{ label: 'css', color: "#bdde03ff", value: 80 },
+		{ label: 'sass',color: "#03de33ff",  value: 85 }
+	],
 
 	//社交按钮
 	//社交按钮，图标使用mdi图标（https://pictogrammers.com/library/mdi/），复制图标名称即可
@@ -126,8 +135,8 @@ const config = {
 			},
 			{
 				"title": "世界很温柔《龙族》上杉绘梨衣",
-				"preview": "https://www.leleo.top/img/wallpaper/dynamic/%E4%B8%96%E7%95%8C%E5%BE%88%E6%B8%A9%E6%9F%94%E3%80%8A%E9%BE%99%E6%97%8F%E3%80%8B%E4%B8%8A%E6%9D%89%E7%BB%98%E6%A2%A8%E8%A1%A3/A2EF5E85-pre.webm",
-				"url": "https://www.leleo.top/img/wallpaper/dynamic/%E4%B8%96%E7%95%8C%E5%BE%88%E6%B8%A9%E6%9F%94%E3%80%8A%E9%BE%99%E6%97%8F%E3%80%8B%E4%B8%8A%E6%9D%89%E7%BB%98%E6%A2%A8%E8%A1%A3/A2EF5E85.webm"
+				"preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/A2EF5E85-pre.mp4",
+				"url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/A2EF5E85-pre.mp4"
 			},
 		],
 		videoMobile: [
@@ -151,10 +160,10 @@ const config = {
 
 	//项目卡片 其中 字段"show"控制初始卡片的text是否展开
 	projectcards: [
-		{ go: "🚀 前往", img: "/img/boke.png", title: "博客", subtitle: "「一个沉默的人，在网上叭叭叭」", text: "为什么我的代码总想跑路（指报错）。 如何用 `console.log` 治愈焦虑。《论 git commit 写错名字的 7 种补救姿势》。我不是话多的人，但写博客时，连 `undefined` 都比我有输出。", url: "https://blog.csdn.net/luozaiyong?spm=1010.2135.3001.5343", show: false },
-		{ go: "📝 前往", img: "/img/about-cover.png", title: "简介", subtitle: "「在代码与沉默之间，写下自己」", text: `欢迎你来逛逛，我可以保证三件事:1. 不会弹出“您有 99+ 条未读消息”,2. 不会诱导你下载 App,3. 如果你笑了，那一定是我的错。`, url: "https://www.zaiyong.top/my/", show: false },
-		{ go: "🍨 前往", img: "/img/cyber-donation.png", title: "赛博要饭", subtitle: "赛博要饭-科技化缘 一码在手-天下我有", text: "这哪里是乞讨，分明是互联网时代的“云化缘”，扫码即功德，打赏即缘分。施主，随喜赞叹啊！", url: "https://www.zaiyong.top/sbyf/", show: false },
-		{ go: "👍 前往", img: "/img/feedback-cover.png", title: "留言板", subtitle: "「随便说，我记着呢」", text: "别紧张，这不是问卷调查，也不会弹出“满意度评分”。我只是真心想听你说点啥——比如“这网站好看”或者“这人怕不是个憨批”。随便写，我扛得住。反正我已经把“被吐槽”写进每日待办清单了。", url: "https://www.zaiyong.top/im/mess", show: false }
+		{ go: "🚀 前往", img: "/img/boke.png", threeUrl: '/img/boke2.png', title: "博客", subtitle: "「一个沉默的人，在网上叭叭叭」", text: "为什么我的代码总想跑路（指报错）。 如何用 `console.log` 治愈焦虑。《论 git commit 写错名字的 7 种补救姿势》。我不是话多的人，但写博客时，连 `undefined` 都比我有输出。", url: "https://blog.csdn.net/luozaiyong?spm=1010.2135.3001.5343", show: false },
+		{ go: "📝 前往", img: "/img/about-cover.png", threeUrl: '/img/jianjie.png', title: "简介", subtitle: "「在代码与沉默之间，写下自己」", text: `欢迎你来逛逛，我可以保证三件事:1. 不会弹出“您有 99+ 条未读消息”,2. 不会诱导你下载 App,3. 如果你笑了，那一定是我的错。`, url: `https://www.zaiyong.top/my/?t=${Date.now()}`, show: false },
+		{ go: "🍨 前往", img: "/img/cyber-donation.png",threeUrl: '/img/yaofan.png', title: "赛博要饭", subtitle: "赛博要饭-科技化缘 一码在手-天下我有", text: "这哪里是乞讨，分明是互联网时代的“云化缘”，扫码即功德，打赏即缘分。施主，随喜赞叹啊！", url: `https://www.zaiyong.top/sbyf/?t=${Date.now()}`, show: false },
+		{ go: "👍 前往", img: "/img/feedback-cover.png",threeUrl: '/img/mess.png', title: "留言板", subtitle: "「随便说，我记着呢」", text: "别紧张，这不是问卷调查，也不会弹出“满意度评分”。我只是真心想听你说点啥——比如“这网站好看”或者“这人怕不是个憨批”。随便写，我扛得住。反正我已经把“被吐槽”写进每日待办清单了。", url: `https://www.zaiyong.top/im/mess?t=${Date.now()}`, show: false }
 	],
 	statement: [
 		"备案号：鄂ICP备2025142150号-1",
