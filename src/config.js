@@ -63,7 +63,7 @@ const config = {
 	//社交按钮
 	//社交按钮，图标使用mdi图标（https://pictogrammers.com/library/mdi/），复制图标名称即可
 	socialPlatformIcons: [
-		{ icon: "mdi-git", link: "https://gitee.com/duguluo" },
+		{ icon: "mdi-git", link: "https://gitee.com/duguluo/my-page" },
 		{ icon: "mdi-email", link: "mailto:1667078231@qq.com" },
 		{ icon: "mdi-qqchat", link: "https://im.qq.com/" },
 		{ icon: "mdi-wechat", link: "https://wx.qq.com/" },
