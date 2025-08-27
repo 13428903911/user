@@ -353,7 +353,7 @@ onMounted(() => {
   z-index: 2;
   width: 280px;
   height: 132px;
-  background: url('/public/img/guang.png') no-repeat 0px 0px;
+  background: url('https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/guang.png') no-repeat 0px 0px;
   animation: rotate 1s infinite steps(35, end);
 }
 
@@ -365,7 +365,7 @@ onMounted(() => {
   left: 0;
   width: 400px;
   height: 400px;
-  background: url('/public/img/light.png') no-repeat center 135px;
+  background: url('https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/light.png') no-repeat center 135px;
   z-index: 1;
 }
 

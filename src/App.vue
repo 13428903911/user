@@ -196,7 +196,7 @@
                 <v-tooltip location="top">
                   <template v-slot:activator="{ props }">
                     <v-btn v-bind="props" rounded="lg" class="ma-1 stack-btn" size="35">
-                      <v-avatar image="/img/stackicon/vite.svg" rounded="0" size="23"></v-avatar>
+                      <v-avatar image="https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/vite.svg" rounded="0" size="23"></v-avatar>
                     </v-btn>
                   </template>
                   <span>vite</span>
@@ -212,7 +212,7 @@
                 <v-tooltip location="top">
                   <template v-slot:activator="{ props }">
                     <v-btn v-bind="props" rounded="lg" class="ma-1 stack-btn" size="35">
-                      <v-avatar image="/img/stackicon/mdi.svg" rounded="0" size="35"></v-avatar>
+                      <v-avatar image="https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/mdi.svg" rounded="0" size="35"></v-avatar>
                     </v-btn>
                   </template>
                   <span>mdi</span>
@@ -220,7 +220,7 @@
                 <v-tooltip location="top">
                   <template v-slot:activator="{ props }">
                     <v-btn v-bind="props" rounded="lg" class="ma-1 stack-btn" size="35">
-                      <v-avatar image="/img/stackicon/chartjs.png" rounded="0" size="23"></v-avatar>
+                      <v-avatar image="https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/chartjs.png" rounded="0" size="23"></v-avatar>
                     </v-btn>
                   </template>
                   <span>chartjs</span>
@@ -228,7 +228,7 @@
                 <v-tooltip location="top">
                   <template v-slot:activator="{ props }">
                     <v-btn v-bind="props" rounded="lg" class="ma-1 stack-btn" size="35" color="#0F1225">
-                      <v-avatar image="/img/stackicon/meting.png" rounded="0" size="23"></v-avatar>
+                      <v-avatar image="https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/meting.png" rounded="0" size="23"></v-avatar>
                     </v-btn>
                   </template>
                   <span>meting</span>
@@ -236,7 +236,7 @@
                 <v-tooltip location="top">
                   <template v-slot:activator="{ props }">
                     <v-btn v-bind="props" rounded="lg" class="ma-1 stack-btn" size="35" color="#070707">
-                      <v-avatar image="/img/stackicon/uiverse.png" rounded="0" size="23"></v-avatar>
+                      <v-avatar image="https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/uiverse.png" rounded="0" size="23"></v-avatar>
                     </v-btn>
                   </template>
                   <span>uiverse</span>
