@@ -146,6 +146,7 @@ export default {
 
       await this.getMusicInfo();  //获取音乐数据
       this.setupAudioListener();  //设置 ended 事件监听器，当歌曲播放结束时自动调用 nextTrack 方法。
+      this.pushBaiDu()
   },
 
   beforeDestroy() {     //在组件销毁前移除事件监听器，防止内存泄漏。
@@ -276,8 +277,26 @@ export default {
       } catch (error) {
         console.error('请求失败:', error);
       }
-      
     },
+
+    // 提交百度
+   async pushBaiDu() {
+    try {
+      const response = await fetch('https://www.zaiyong.top/api/push-baidu', {
+        method: 'POST',  // 必须是 POST
+        headers: {
+          'Content-Type': 'application/json'  // 告诉后端：我是 JSON
+        },
+        body: JSON.stringify({
+          url: location.href  // 把当前页面 URL 发过去
+        })
+      });
+      const result = await response.json();
+    } catch (error) {
+      console.error('推送失败:', error);
+    }
+  },
+
     musicplayershow(val) {
         this.ismusicplayer = val;
     },
