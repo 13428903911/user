@@ -16,10 +16,10 @@
 
 这是一个简单的个人主页项目，用于展示个人信息、技能、项目等。主页设计简洁、响应式，适合在不同设备上浏览。支持自定义配置。
 
-<img src="https://lay-user.oss-cn-shenzhen.aliyuncs.com/userbg.png" width="600" alt="桌面端预览" style="display: block; margin: 10px auto;border-radius:8px;">
-<img src="https://lay-user.oss-cn-shenzhen.aliyuncs.com/userbg2.png" width="170" alt="移动端预览" style="display: block; margin: 10px auto;border-radius:8px;">
-<img src="https://lay-user.oss-cn-shenzhen.aliyuncs.com/userbg3.png" width="600" alt="功能预览1" style="display: block; margin: 10px auto;border-radius:8px;">
-<img src="https://lay-user.oss-cn-shenzhen.aliyuncs.com/userbg4.png" width="600" alt="功能预览2" style="display: block; margin: 10px auto;border-radius:8px;">
+<img src="https://cdn.jsdelivr.net/gh/13428903911/my-images@main/userbg.png" width="600" alt="桌面端预览" style="display: block; margin: 10px auto;border-radius:8px;">
+<img src="https://cdn.jsdelivr.net/gh/13428903911/my-images@main/userbg3.png" width="170" alt="移动端预览" style="display: block; margin: 10px auto;border-radius:8px;">
+<img src="https://cdn.jsdelivr.net/gh/13428903911/my-images@main/userbg2.png" width="600" alt="功能预览1" style="display: block; margin: 10px auto;border-radius:8px;">
+
 
 ## 功能特性
 

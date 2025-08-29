@@ -7,7 +7,7 @@ const config = {
 		icon: '/favicon.ico'   //网页图标，支持外链
 	},
 
-	avatar: "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/avatar.jpg", // 头像
+	avatar: `${import.meta.env.VITE_IMG_CDN}/avatar.jpg`, // 头像
 	welcometitle: "Hi, I'm Zaiyong Luo", // 标题
 
 	// 颜色配置
@@ -30,16 +30,16 @@ const config = {
 			"type": "pic",   //"pic":静态壁纸;"video":动态壁纸
 			"datainfo":{
 					"title": "书房夜晚", 
-					"preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/shufnag-image-pre.webp", 
-					"url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/shufang-image.png" 
+					"preview": `${import.meta.env.VITE_IMG_CDN}/shufnag-image-pre.webp`, 
+					"url":`${import.meta.env.VITE_IMG_CDN}/shufang-image.png` 
       },
 		},
 		"mobile": {   //移动端
 			"type": "pic",
 			"datainfo": {
 				"title": "0001",
-				"preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/mobile-image-pre3.webp",
-				"url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/mobile-image3.png"  //同理，随机移动端壁纸："url":"https://t.mwm.moe/mp"
+				"preview": `${import.meta.env.VITE_IMG_CDN}/mobile-image-pre3.webp`,
+				"url": `${import.meta.env.VITE_IMG_CDN}/mobile-image3.png`  //同理，随机移动端壁纸："url":"https://t.mwm.moe/mp"
 			}
 		}
 
@@ -101,9 +101,9 @@ const config = {
 	//壁纸数据 -----可以将壁纸文件上传到图床获取网络直链。若想调用api，请前往脚本自行修改逻辑
 	wallpaper: {
 		pic: [
-			{ "title": "海洋女孩", "preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/haiyang-image-pre.webp", "url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/haiyang-image.png" },
-			{ "title": "书房夜晚", "preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/shufnag-image-pre.webp", "url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/shufang-image.png" },
-			{ "title": "安逸舒适", "preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/anyi-image-pre.webp", "url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/anyi-image.png" },
+			{ "title": "海洋女孩", "preview":  `${import.meta.env.VITE_IMG_CDN}/haiyang-image-pre.webp`, "url":  `${import.meta.env.VITE_IMG_CDN}/haiyang-image.png` },
+			{ "title": "书房夜晚", "preview":  `${import.meta.env.VITE_IMG_CDN}/shufnag-image-pre.webp`, "url":  `${import.meta.env.VITE_IMG_CDN}/shufang-image.png` },
+			{ "title": "安逸舒适", "preview":  `${import.meta.env.VITE_IMG_CDN}/anyi-image-pre.webp`, "url":  `${import.meta.env.VITE_IMG_CDN}/anyi-image.png` },
 			{ "title": "jswcMaMj", "preview": "https://s21.ax1x.com/2025/07/23/pVGli59.md.jpg", "url": "https://s21.ax1x.com/2025/07/23/pVGli59.jpg" },
 			{ "title": "pgtTqoqq", "preview": "https://s21.ax1x.com/2025/07/23/pVGlmDO.md.jpg", "url": "https://s21.ax1x.com/2025/07/23/pVGlmDO.jpg" },
 			{ "title": "cvKMKhue", "preview": "https://s21.ax1x.com/2025/07/23/pVGlNqS.md.jpg", "url": "https://s21.ax1x.com/2025/07/23/pVGlNqS.jpg" },
@@ -114,10 +114,10 @@ const config = {
 			{ "title": "dSXZfZp", "preview": "https://s21.ax1x.com/2025/07/23/pVGlaVg.md.jpg", "url": "https://s21.ax1x.com/2025/07/23/pVGlaVg.jpg" },
 		],
 		picMobile: [
-			{ "title": "0001", "preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/mobile-image-pre1.webp", "url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/mobile-image1.png" },
-			{ "title": "0002", "preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/mobile-image1.png", "url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/mobile-image2.png" },
-			{ "title": "0003", "preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/mobile-image-pre3.webp", "url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/mobile-image3.png" },
-			{ "title": "0004", "preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/mobile-image-pre4.webp", "url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/mobile-image4.png" },
+			{ "title": "0001", "preview":  `${import.meta.env.VITE_IMG_CDN}/mobile-image-pre1.webp`, "url":  `${import.meta.env.VITE_IMG_CDN}/mobile-image1.png` },
+			{ "title": "0002", "preview":  `${import.meta.env.VITE_IMG_CDN}/mobile-image1.png`, "url":  `${import.meta.env.VITE_IMG_CDN}/mobile-image2.png` },
+			{ "title": "0003", "preview":  `${import.meta.env.VITE_IMG_CDN}/mobile-image-pre3.webp`, "url":  `${import.meta.env.VITE_IMG_CDN}/mobile-image3.png` },
+			{ "title": "0004", "preview":  `${import.meta.env.VITE_IMG_CDN}/mobile-image-pre4.webp`, "url":  `${import.meta.env.VITE_IMG_CDN}/mobile-image4.png` },
 			{ "title": "DfNHPPcc", "preview": "https://s21.ax1x.com/2025/07/23/pVG1uQ0.md.jpg", "url": "https://s21.ax1x.com/2025/07/23/pVG1uQ0.jpg" },
 			{ "title": "cZZwzhis", "preview": "https://s21.ax1x.com/2025/07/23/pVG1Vij.md.jpg", "url": "https://s21.ax1x.com/2025/07/23/pVG1Vij.jpg" },
 			{ "title": "aANKZHPX", "preview": "https://s21.ax1x.com/2025/07/23/pVGlIR1.md.jpg", "url": "https://s21.ax1x.com/2025/07/23/pVGlIR1.jpg" },
@@ -125,45 +125,45 @@ const config = {
 		video: [
 			{
 				"title": "尼尔：机械纪元 团队",
-				"preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/Nier-Automata-Team-pre.webm",
-				"url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/Nier-Automata-Team.webm"
+				"preview":  `${import.meta.env.VITE_IMG_CDN}/Nier-Automata-Team-pre.webm`,
+				"url":  `${import.meta.env.VITE_IMG_CDN}/Nier-Automata-Team.webm`
 			},
 			{
 				"title": "向往航天的女孩",
-				"preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/Toy-Aeroplane-pre.webm",
-				"url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/Toy-Aeroplane.webm"
+				"preview":  `${import.meta.env.VITE_IMG_CDN}/Toy-Aeroplane-pre.webm`,
+				"url":  `${import.meta.env.VITE_IMG_CDN}/Toy-Aeroplane.webm`
 			},
 			{
 				"title": "世界很温柔《龙族》上杉绘梨衣",
-				"preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/A2EF5E85-pre.mp4",
-				"url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/A2EF5E85-pre.mp4"
+				"preview":  `${import.meta.env.VITE_IMG_CDN}/A2EF5E85-pre.mp4`,
+				"url":  `${import.meta.env.VITE_IMG_CDN}/A2EF5E85-pre.mp4`
 			},
 		],
 		videoMobile: [
 			{
 				"title": "幻觉镇-gaako_illust",
-				"preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/Hallucination_town-pre.mp4",
-				"url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/Hallucination_town.mp4"
+				"preview":  `${import.meta.env.VITE_IMG_CDN}/Hallucination_town-pre.mp4`,
+				"url":  `${import.meta.env.VITE_IMG_CDN}/Hallucination_town.mp4`
 			},
 			{
 				"title": "chuva",
-				"preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/chuva-pre.mp4",
-				"url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/chuva.mp4"
+				"preview": `${import.meta.env.VITE_IMG_CDN}/chuva-pre.mp4`,
+				"url":  `${import.meta.env.VITE_IMG_CDN}/chuva.mp4`
 			},
 			{
 				"title": "Doodle-小猫女仆降临",
-				"preview": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/d12-pre.mp4",
-				"url": "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/d12.mp4"
+				"preview":  `${import.meta.env.VITE_IMG_CDN}/d12-pre.mp4`,
+				"url":  `${import.meta.env.VITE_IMG_CDN}/d12.mp4`
 			},
 		],
 	},
 
 	//项目卡片 其中 字段"show"控制初始卡片的text是否展开
 	projectcards: [
-		{ go: "🚀 前往", img: "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/boke.png", threeUrl: 'https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/boke2.png', title: "博客", subtitle: "「一个沉默的人，在网上叭叭叭」", text: "为什么我的代码总想跑路（指报错）。 如何用 `console.log` 治愈焦虑。《论 git commit 写错名字的 7 种补救姿势》。我不是话多的人，但写博客时，连 `undefined` 都比我有输出。", url: "https://blog.csdn.net/luozaiyong?spm=1010.2135.3001.5343", show: false },
-		{ go: "📝 前往", img: "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/about-cover.png", threeUrl: 'https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/jianjie.png', title: "简介", subtitle: "「在代码与沉默之间，写下自己」", text: `欢迎你来逛逛，我可以保证三件事:1. 不会弹出“您有 99+ 条未读消息”,2. 不会诱导你下载 App,3. 如果你笑了，那一定是我的错。`, url: `https://www.zaiyong.top/my/?t=${Date.now()}`, show: false },
-		{ go: "🍨 前往", img: "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/cyber-donation.png",threeUrl: 'https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/yaofan.png', title: "赛博要饭", subtitle: "赛博要饭-科技化缘 一码在手-天下我有", text: "这哪里是乞讨，分明是互联网时代的“云化缘”，扫码即功德，打赏即缘分。施主，随喜赞叹啊！", url: `https://www.zaiyong.top/sbyf/?t=${Date.now()}`, show: false },
-		{ go: "👍 前往", img: "https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/feedback-cover.png",threeUrl: 'https://lay-user.oss-cn-shenzhen.aliyuncs.com/homepage/mess.png', title: "留言板", subtitle: "「随便说，我记着呢」", text: "别紧张，这不是问卷调查，也不会弹出“满意度评分”。我只是真心想听你说点啥——比如“这网站好看”或者“这人怕不是个憨批”。随便写，我扛得住。反正我已经把“被吐槽”写进每日待办清单了。", url: `https://www.zaiyong.top/im/mess?t=${Date.now()}`, show: false }
+		{ go: "🚀 前往", img: `${import.meta.env.VITE_IMG_CDN}/boke.png`, threeUrl:  `${import.meta.env.VITE_IMG_CDN}/boke2.png`, title: "博客", subtitle: "「一个沉默的人，在网上叭叭叭」", text: "为什么我的代码总想跑路（指报错）。 如何用 `console.log` 治愈焦虑。《论 git commit 写错名字的 7 种补救姿势》。我不是话多的人，但写博客时，连 `undefined` 都比我有输出。", url: "https://blog.csdn.net/luozaiyong?spm=1010.2135.3001.5343", show: false },
+		{ go: "📝 前往", img: `${import.meta.env.VITE_IMG_CDN}/about-cover.png`, threeUrl:  `${import.meta.env.VITE_IMG_CDN}/jianjie.png`, title: "简介", subtitle: "「在代码与沉默之间，写下自己」", text: `欢迎你来逛逛，我可以保证三件事:1. 不会弹出“您有 99+ 条未读消息”,2. 不会诱导你下载 App,3. 如果你笑了，那一定是我的错。`, url: `https://www.zaiyong.top/my/?t=${Date.now()}`, show: false },
+		{ go: "🍨 前往", img: `${import.meta.env.VITE_IMG_CDN}/cyber-donation.png`,threeUrl:  `${import.meta.env.VITE_IMG_CDN}/yaofan.png`, title: "赛博要饭", subtitle: "赛博要饭-科技化缘 一码在手-天下我有", text: "这哪里是乞讨，分明是互联网时代的“云化缘”，扫码即功德，打赏即缘分。施主，随喜赞叹啊！", url: `https://www.zaiyong.top/sbyf/?t=${Date.now()}`, show: false },
+		{ go: "👍 前往", img:  `${import.meta.env.VITE_IMG_CDN}/feedback-cover.png`,threeUrl:  `${import.meta.env.VITE_IMG_CDN}/mess.png`, title: "留言板", subtitle: "「随便说，我记着呢」", text: "别紧张，这不是问卷调查，也不会弹出“满意度评分”。我只是真心想听你说点啥——比如“这网站好看”或者“这人怕不是个憨批”。随便写，我扛得住。反正我已经把“被吐槽”写进每日待办清单了。", url: `https://www.zaiyong.top/im/mess?t=${Date.now()}`, show: false }
 	],
 	statement: [
 		"备案号：鄂ICP备2025142150号-1",
