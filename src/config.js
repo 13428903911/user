@@ -135,8 +135,8 @@ const config = {
 			},
 			{
 				"title": "世界很温柔《龙族》上杉绘梨衣",
-				"preview":  `${import.meta.env.VITE_IMG_CDN}/A2EF5E85-pre.mp4`,
-				"url":  `${import.meta.env.VITE_IMG_CDN}/A2EF5E85-pre.mp4`
+				"preview":  `${import.meta.env.VITE_IMG_CDN}/A2EF5E85-pre.webm`,
+				"url":  `${import.meta.env.VITE_IMG_CDN}/A2EF5E85.webm`
 			},
 		],
 		videoMobile: [
