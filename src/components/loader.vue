@@ -30,7 +30,7 @@
   perspective-origin: 50% 50%;
   perspective: 340px;
   background-size: 10em 10em;
-  background-image: url('https://cdn.jsdelivr.net/gh/13428903911/my-images@main/loader.svg');
+  background-image: url('/user-img/loader.svg');
 }
 /* sitNSpin.less */
 @keyframes rotateBefore {

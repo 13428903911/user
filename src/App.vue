@@ -61,19 +61,19 @@
                   </transition>
                 </v-avatar>
 
-                <v-card class="ma-5 pa-2 leleo-left-card" variant="tonal" :max-width="xs?270:300" style="text-align: center;">
+                <!-- <v-card class="ma-5 pa-2 leleo-left-card" variant="tonal" :max-width="xs?270:300" style="text-align: center;">
                     <template v-slot:title>
                     <span>Tags</span>
                     </template>
                     <v-chip v-for="item in personalizedtags" density="compact" link class="ma-1" size="small">
                     {{item}}
                     </v-chip>
-                </v-card>
-
-                <div class="leleo-left-chart">
-                    <polarchart :data="configdata.polarChart" :style="xs||sm?{'height':'210px'}:{'height':'270px'}"/>
-                </div>
-
+                </v-card> -->
+                <spline
+                  scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
+                  class="mt-24 size-full"
+                  style="width: 100%; height: 40vh;"
+                />
                 <v-container class="leleo-left-socialIconsContainer">
                     <v-row align="center" justify="center">
                     <v-col class="pa-1" cols="auto" v-for="item in socialPlatformIcons">
@@ -196,7 +196,7 @@
                 <v-tooltip location="top">
                   <template v-slot:activator="{ props }">
                     <v-btn v-bind="props" rounded="lg" class="ma-1 stack-btn" size="35">
-                      <v-avatar :image="IMG_CDN+'/vite.svg'" rounded="0" size="23"></v-avatar>
+                      <v-avatar image="/user-img/vite.svg" rounded="0" size="23"></v-avatar>
                     </v-btn>
                   </template>
                   <span>vite</span>
@@ -212,7 +212,7 @@
                 <v-tooltip location="top">
                   <template v-slot:activator="{ props }">
                     <v-btn v-bind="props" rounded="lg" class="ma-1 stack-btn" size="35">
-                      <v-avatar :image="IMG_CDN+'/mdi.svg'" rounded="0" size="35"></v-avatar>
+                      <v-avatar image="/user-img/mdi.svg" rounded="0" size="35"></v-avatar>
                     </v-btn>
                   </template>
                   <span>mdi</span>
@@ -220,7 +220,7 @@
                 <v-tooltip location="top">
                   <template v-slot:activator="{ props }">
                     <v-btn v-bind="props" rounded="lg" class="ma-1 stack-btn" size="35">
-                      <v-avatar :image="IMG_CDN+'/chartjs.png'" rounded="0" size="23"></v-avatar>
+                      <v-avatar image="/user-img/chartjs.png" rounded="0" size="23"></v-avatar>
                     </v-btn>
                   </template>
                   <span>chartjs</span>
@@ -228,7 +228,7 @@
                 <v-tooltip location="top">
                   <template v-slot:activator="{ props }">
                     <v-btn v-bind="props" rounded="lg" class="ma-1 stack-btn" size="35" color="#0F1225">
-                      <v-avatar :image="IMG_CDN+'/meting.png'" rounded="0" size="23"></v-avatar>
+                      <v-avatar image="/user-img/meting.png" rounded="0" size="23"></v-avatar>
                     </v-btn>
                   </template>
                   <span>meting</span>
@@ -236,7 +236,7 @@
                 <v-tooltip location="top">
                   <template v-slot:activator="{ props }">
                     <v-btn v-bind="props" rounded="lg" class="ma-1 stack-btn" size="35" color="#070707">
-                      <v-avatar :image="IMG_CDN+'/uiverse.png'" rounded="0" size="23"></v-avatar>
+                      <v-avatar image="/user-img/uiverse.png" rounded="0" size="23"></v-avatar>
                     </v-btn>
                   </template>
                   <span>uiverse</span>
@@ -245,9 +245,9 @@
             </v-card>
 
             <p class="ma-6">
-                <span v-for="item in configdata.statement">
-                  {{ item }}<br>
-                </span>
+              <span v-for="item in configdata.statement">
+                {{ item }}<br>
+              </span>
             </p>
           </div>
         </v-card>
@@ -257,6 +257,7 @@
 
 <script src="./app.js">
 const IMG_CDN = import.meta.env.VITE_IMG_CDN
+const sceneUrl = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
 </script>
 <style scoped>
   @import url(/css/app.less);

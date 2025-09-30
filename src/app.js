@@ -4,7 +4,7 @@ import tab1 from './components/tabs/tab1.vue';
 import tab2 from './components/tabs/tab2.vue';
 import tab3 from './components/tabs/tab3.vue';
 import loader from './components/loader.vue';
-import polarchart from './components/polarchart.vue';
+import spline from './components/spline/index.vue';
 import config from './config.js';
 import { getCookie } from './utils/cookieUtils.js';
 import { setMeta,getFormattedTime,getFormattedDate,dataConsole } from './utils/common.js';
@@ -12,7 +12,7 @@ import { useDisplay } from 'vuetify'
 
 export default {
   components: {
-    tab1,tab2,tab3,loader,homeright,typewriter,polarchart
+    tab1,tab2,tab3,loader,homeright,typewriter,spline
   },
   setup() {
     const { xs,sm,md } = useDisplay();
@@ -74,7 +74,8 @@ export default {
     if(import.meta.env.VITE_CONFIG){
       this.configdata = JSON.parse(import.meta.env.VITE_CONFIG);
     }
-    this.projectcards = this.configdata.projectcards;this.socialPlatformIcons = this.configdata.socialPlatformIcons;
+    this.projectcards = this.configdata.projectcards;
+    this.socialPlatformIcons = this.configdata.socialPlatformIcons;
     this.personalizedtags = this.configdata.tags;
     this.isloading = true;
     let imageurl = "";
@@ -82,7 +83,7 @@ export default {
     this.setMeta(this.configdata.metaData.title,this.configdata.metaData.description,this.configdata.metaData.keywords,this.configdata.metaData.icon);
     
     imageurl = this.setMainProperty(imageurl);
-
+     console.log("使用环境变量配置覆盖默认配置222",imageurl);
     //异步等待背景壁纸包括视频壁纸加载完成后再显示页面
     const loadImage = () => {
         const imageUrls = [
