@@ -6,7 +6,7 @@
         <loader></loader>
       </div>
     </transition>
-
+    <FluidCursor style="position: fixed;left: 0;top: 0;"/> 
     <video autoplay loop muted class="video-bg" id="bg-video" ref="VdPlayer"
     :style="xs?{height: '100%',width: '100%',top: '0',left:'0'}:(sm?{height: '98%',width: '98%',top: '1%',left:' 1%','border-radius': '16px'}:{height: '96.6%',width: '99%',top: '1.7%',left:' 0.5%','border-radius': '16px',})">
         <source :src=videosrc type="video/mp4">
@@ -72,7 +72,7 @@
                 <spline
                   scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
                   class="mt-24 size-full"
-                  style="width: 100%; height: 40vh;"
+                  style="width: 100%; height: 40vh;position: relative;z-index: 9;"
                 />
                 <v-container class="leleo-left-socialIconsContainer">
                     <v-row align="center" justify="center">
@@ -114,7 +114,6 @@
             </v-col>
         </v-row>
     </div>
-
     <v-dialog
         v-model="dialog1"
         width="1000"

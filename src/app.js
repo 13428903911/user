@@ -9,10 +9,10 @@ import config from './config.js';
 import { getCookie } from './utils/cookieUtils.js';
 import { setMeta,getFormattedTime,getFormattedDate,dataConsole } from './utils/common.js';
 import { useDisplay } from 'vuetify'
-
+import FluidCursor from './components/fluidCursor/index.vue';
 export default {
   components: {
-    tab1,tab2,tab3,loader,homeright,typewriter,spline
+    tab1,tab2,tab3,loader,homeright,typewriter,spline,FluidCursor
   },
   setup() {
     const { xs,sm,md } = useDisplay();

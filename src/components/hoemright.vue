@@ -94,12 +94,12 @@
               xl && 'card-img-xl'
             ]"
           />
-          <v-card class="preserve-3d">
+          <v-card class="preserve-3d-text">
             <v-img
               aspect-ratio="1.7778"
               :src="item.img"
               cover
-              :style="{ opacity: (!xs && !sm) ? 0.3 : 0.9 }"
+              :style="{ opacity: (!xs && !sm) ? 0.2 : 0.9 }"
             ></v-img>
             
             <div class="card-title" :style="xs ? {'font-size': '0.9rem', 'padding': '0.15rem 0.5rem'} : {'font-size': '1.1rem', 'padding': '0.2rem 0.8rem'}">
@@ -109,11 +109,12 @@
               {{ item.subtitle }}
             </v-card-subtitle>
 
-            <v-card-actions :style="xs || sm || md ? {'padding': '0', 'min-height': '0', 'height': '2.5rem'} : {'min-height': '0', 'height': '2.8rem'}">
-              <v-btn :href="item.url" target="_blank" :text="item.go"></v-btn>
+            <v-card-actions class="preserve-3d" :style="xs || sm || md ? {'padding': '0', 'min-height': '0', 'height': '2.5rem'} : {'min-height': '0', 'height': '2.8rem'}">
+              <v-btn :href="item.url"  class="card-text" target="_blank" :text="item.go"></v-btn>
               <v-spacer></v-spacer>
               <v-btn
                 :icon="item.show ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+                class="card-text"
                 @click="toggleProject(item, key)"
               ></v-btn>
             </v-card-actions>
@@ -211,7 +212,7 @@ onMounted(async () => {
   if (!xs.value && !sm.value) {
     setTimeout(() => {
       VanillaTilt.init(document.querySelectorAll(".loop-list"), {
-        max: 30,        // 最大倾斜角度
+        max: 12,        // 最大倾斜角度
         speed: 3000,    // 倾斜动画速度
       });
     }, 1000);
@@ -234,23 +235,37 @@ onMounted(async () => {
   transform-style: preserve-3d;
   perspective: 800px;
 }
+.preserve-3d-text{
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
 .card-img{
   width: 100%;
   height: 200px;
-  object-fit: scale-down;
   position:absolute;
+  object-fit: scale-down;
   left: 0;
-  top:-20%;
+  top:0%;
   z-index: 1;
   transform: translateZ(50px);
 }
+.preserve-3d:hover .card-img{
+  transform: translateZ(150px) !important;
+  transition: transform 0.3s ease;
+  transform: scale(2.6);
+}
 .card-text,.card-subtitle,.card-title{
-  transform: translateZ(20px);
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
-.card-img-xs { height: 180px; top: -8%; transform: translateZ(30px); }
-.card-img-sm { height: 250px; top: -6%; transform: translateZ(40px); }
-.card-img-md { height: 180px; top: -20%; transform: translateZ(45px); }
-.card-img-lg { height: 200px; top: -19%; transform: translateZ(50px); }
-.card-img-xl { height: 240px; top: -14%; transform: translateZ(60px); }
+.preserve-3d:hover .card-title,
+.preserve-3d:hover .card-text,
+.preserve-3d:hover .card-subtitle {
+  transform: translateZ(30px);
+  transition: transform 0.3s ease;
+}
+ .card-img-xs { height: 90px; }
+.card-img-sm { height: 100px; }
+.card-img-md { height: 120px; }
+.card-img-lg { height: 150px; }
+.card-img-xl { height: 200px;} 
 </style>
