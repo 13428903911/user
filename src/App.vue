@@ -6,7 +6,7 @@
         <loader></loader>
       </div>
     </transition>
-    <FluidCursor style="position: fixed;left: 0;top: 0;"/> 
+  <!--   <FluidCursor style="position: fixed;left: 0;top: 0;z-index: 1;" />  -->
     <video autoplay loop muted class="video-bg" id="bg-video" ref="VdPlayer"
     :style="xs?{height: '100%',width: '100%',top: '0',left:'0'}:(sm?{height: '98%',width: '98%',top: '1%',left:' 1%','border-radius': '16px'}:{height: '96.6%',width: '99%',top: '1.7%',left:' 0.5%','border-radius': '16px',})">
         <source :src=videosrc type="video/mp4">
@@ -48,32 +48,39 @@
                       @waiting="onWaiting"
                       @canplay="onCanPlay">
                       </audio>
-                      <v-btn :size="xs||sm?22:30" color="#999999" icon @click="previousTrack()">
-                      <v-icon>mdi-skip-previous</v-icon>
-                      </v-btn>
-                      <v-btn :size="xs||sm?35:48" color="#999999" icon @click="togglePlay()">
-                      <v-icon>{{ isPlaying? 'mdi-pause' : 'mdi-play' }}</v-icon>
-                      </v-btn>
-                      <v-btn :size="xs||sm?22:30" color="#999999" icon @click="nextTrack()">
-                      <v-icon>mdi-skip-next</v-icon>
-                      </v-btn>
+                        <v-btn :size="xs||sm?22:30" color="#999999" icon @click="previousTrack()">
+                        <v-icon>mdi-skip-previous</v-icon>
+                        </v-btn>
+                        <v-btn :size="xs||sm?35:48" color="#999999" icon @click="togglePlay()">
+                        <v-icon>{{ isPlaying? 'mdi-pause' : 'mdi-play' }}</v-icon>
+                        </v-btn>
+                        <v-btn :size="xs||sm?22:30" color="#999999" icon @click="nextTrack()">
+                        <v-icon>mdi-skip-next</v-icon>
+                        </v-btn>
                   </v-card>
                   </transition>
                 </v-avatar>
 
-                <!-- <v-card class="ma-5 pa-2 leleo-left-card" variant="tonal" :max-width="xs?270:300" style="text-align: center;">
-                    <template v-slot:title>
-                    <span>Tags</span>
-                    </template>
-                    <v-chip v-for="item in personalizedtags" density="compact" link class="ma-1" size="small">
-                    {{item}}
-                    </v-chip>
-                </v-card> -->
-                <spline
-                  scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-                  class="mt-24 size-full"
-                  style="width: 100%; height: 40vh;position: relative;z-index: 9;"
+       
+               <v-card class="leleo-left-card my-6" variant="tonal" width="337" style="text-align: center;">
+               <!--  <template v-slot:title>
+                  <span class="leleo-card-title clock-font">{{ formattedTime }}</span>
+                </template>
+                <template v-slot:subtitle>
+                  <div style="display: flex; flex-direction: column; gap: 4px;">
+                    <span>{{ formattedDate }}</span>
+                    <span>{{ weekday }}</span>
+                  </div>
+                </template> -->
+                <CanvasClock  
+                  :size="337"
+                  :formattedTime="formattedTime"
+                  :formattedDate="formattedDate"
+                  :weekday="weekday"
+                  :config="configdata.watchConfig"
                 />
+              </v-card>
+
                 <v-container class="leleo-left-socialIconsContainer">
                     <v-row align="center" justify="center">
                     <v-col class="pa-1" cols="auto" v-for="item in socialPlatformIcons">

@@ -10,9 +10,11 @@ import { getCookie } from './utils/cookieUtils.js';
 import { setMeta,getFormattedTime,getFormattedDate,dataConsole } from './utils/common.js';
 import { useDisplay } from 'vuetify'
 import FluidCursor from './components/fluidCursor/index.vue';
+import CanvasClock from './components/CanvasClock.vue'
+
 export default {
   components: {
-    tab1,tab2,tab3,loader,homeright,typewriter,spline,FluidCursor
+    tab1,tab2,tab3,loader,homeright,typewriter,spline,FluidCursor,CanvasClock
   },
   setup() {
     const { xs,sm,md } = useDisplay();
@@ -24,6 +26,7 @@ export default {
       isClearScreen: false,
       formattedTime:"",
       formattedDate:"",
+      weekday: '',
       configdata: config,
       dialog1: false,
       dialog2: false,
@@ -81,7 +84,7 @@ export default {
     let imageurl = "";
     this.dataConsole();
     this.setMeta(this.configdata.metaData.title,this.configdata.metaData.description,this.configdata.metaData.keywords,this.configdata.metaData.icon);
-    
+
     imageurl = this.setMainProperty(imageurl);
      console.log("使用环境变量配置覆盖默认配置222",imageurl);
     //异步等待背景壁纸包括视频壁纸加载完成后再显示页面
@@ -130,7 +133,8 @@ export default {
 
     loadImage().then(() => {
         this.formattedTime =  this.getFormattedTime(new Date());
-        this.formattedDate =  this.getFormattedDate(new Date());
+        this.formattedDate =  this.getFormattedDate(new Date())[0];
+        this.weekday = this.getFormattedDate(new Date())[1];
         setTimeout(() => {
           this.isloading = false;
         }, "500");          
@@ -250,7 +254,7 @@ export default {
         }
       }
     },
-
+ 
     projectcardsShow(key){
       this.projectcards.forEach((item,index)=>{
         if(index!= key){

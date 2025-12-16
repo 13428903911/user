@@ -18,6 +18,7 @@
           rounded
           hide-details
           @keyup.enter="performSearch"
+          style="border-radius: 25px;"
         >
           <template v-slot:prepend-inner>
             <v-menu>
@@ -49,20 +50,7 @@
           </template>
         </v-text-field>
 
-        <typewriter class="ma-3 d-flex align-center justify-center" style="min-height: 200px" />
-      </v-col>
-
-      <!-- 右侧：时间卡片 -->
-      <v-col cols="12" md="4" align="center">
-        <v-card class="ma-3" hover>
-          <template v-slot:title>
-            <span class="leleo-card-title clock-font">{{ formattedTime }}</span>
-          </template>
-          <template v-slot:subtitle>
-            <span style="font-weight: bold">{{ formattedDate }}</span>
-          </template>
-          <turntable :color1="configdata.color.turntablecolor1" :color2="configdata.color.turntablecolor2" />
-        </v-card>
+        <typewriter class="ma-3 d-flex align-center justify-center" style="min-height: 100px" />
       </v-col>
     </v-row>
 
@@ -138,7 +126,7 @@
 import { ref, computed, onMounted, nextTick  } from 'vue'
 import { useDisplay } from 'vuetify'
 import typewriter from '../components/typewriter.vue'
-import turntable from '../components/turntable.vue'
+
 
 
 // --- 响应式屏幕判断 ---

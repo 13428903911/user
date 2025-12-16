@@ -1,9 +1,101 @@
 .v-card{
-    backdrop-filter: blur(var(--leleo-blur));
-    border-radius: 5%;
     color: var(--leleo-vcard-color);
+    backdrop-filter: blur(14px) saturate(180%);
+     -webkit-backdrop-filter: blur(14px) saturate(180%);
+  
+    /* 玻璃背景颜色和透明度 */
+    background: rgba(255, 255, 255, 0.2);
+    background-image: linear-gradient(
+        to bottom right,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.05) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+     border-radius: 10px;
+     /* 玻璃边框效果 - 更细腻 */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 
+        /* 外阴影 - 营造深度 */
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        /* 内发光 - 模拟玻璃边缘 */
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+        /* 左侧高光 */
+        inset 1px 0 0 rgba(255, 255, 255, 0.2),
+        /* 顶部高光 */
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
 }
 
+/* 鼠标悬停效果 - 玻璃变得更清晰明亮 */
+.v-card:hover {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(16px) saturate(200%);
+  -webkit-backdrop-filter: blur(16px) saturate(200%);
+  box-shadow: 
+    0 12px 40px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+  .v-card {
+    background: rgba(30, 30, 30, 0.3);
+    background-image: linear-gradient(
+      to bottom right,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.02) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+      inset 1px 0 0 rgba(255, 255, 255, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.95);
+  }
+  
+  .v-card:hover {
+    background: rgba(40, 40, 40, 0.35);
+    backdrop-filter: blur(16px) saturate(200%);
+    -webkit-backdrop-filter: blur(16px) saturate(200%);
+  }
+}
+
+
+/* 可选：添加一个伪元素来增强玻璃质感 */
+.v-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 确保内容在伪元素之上 */
+.v-card > * {
+  position: relative;
+  z-index: 2;
+}
+:deep(.v-card__loader ){
+    width: 0px;
+}
 .vapp-fullscreen-background {
     position: fixed;
     background-color: #282c34;
@@ -75,8 +167,9 @@
                 height: 100%;
                 border-radius: 50%;
                 display: flex;
-                justify-content: space-evenly;
+                justify-content: center;
                 align-items: center;
+                gap: 4px;
             }
             .musicplayer-text{
                 position: absolute;

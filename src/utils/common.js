@@ -36,7 +36,10 @@ export function getFormattedDate(currentDate){
    const day = String(currentDate.getDate()).padStart(2, '0');
    const weekday = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'][currentDate.getDay()];
 
-   return `${year} 年 ${month} 月 ${day} 日 ${weekday}`;
+  return [
+    `${year} 年 ${month} 月 ${day} 日`,  // 索引 0: 日期
+    weekday                             // 索引 1: 周几
+  ];
 }
 
 export function dataConsole(){
