@@ -17,8 +17,8 @@ export default {
     tab1,tab2,tab3,loader,homeright,typewriter,spline,FluidCursor,CanvasClock
   },
   setup() {
-    const { xs,sm,md } = useDisplay();
-    return { xs,sm,md };
+    const { xs,sm,md,lg,xl  } = useDisplay();
+    return { xs,sm,md,lg,xl  };
   },
   data() {
     return {

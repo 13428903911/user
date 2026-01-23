@@ -563,10 +563,10 @@ watch(() => props.config, () => {
   .time-text{
     position: absolute;
     left: 0px;
-    top: 30px;
+    top: 8%;
     // 旋转角度
     transform: rotate(-45deg);
-    font-size: 20px;
+    font-size: 16px;
     color: var(--leleo-vcard-color);
     z-index: 4;
     font-weight: 700;
@@ -574,8 +574,8 @@ watch(() => props.config, () => {
   }
   .date-text{
     position: absolute;
-    right: -6px;
-    top: 38px;
+    right: -4%;
+    top: 13%;
     // 旋转角度
     transform: rotate(45deg);
     font-size: 12px;
@@ -586,8 +586,8 @@ watch(() => props.config, () => {
   }
   .weekday-text{
     position: absolute;
-    left: 15px;
-    bottom: 30px;
+    left: 2%;
+    bottom: 6%;
     // 旋转角度
     transform: rotate(45deg);
     font-size: 18px;
@@ -599,8 +599,8 @@ watch(() => props.config, () => {
   
   .weather-info {
     position: absolute;
-    right: 4px;
-    bottom: 14px;
+    right: 1%;
+    bottom: 2%;
     // 旋转角度
     transform: rotate(-45deg);
     z-index: 4;

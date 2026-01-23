@@ -1,13 +1,27 @@
+<!-- App.vue or your main component file -->
 <template>
-  <v-app class="vapp-fullscreen-background" :class="{ 'radius-before': !xs }"
-  :style="xs?{height: '100%',width: '100%',top: '0',left:'0'}:(sm?{height: '98%',width: '98%',top: '1%',left:' 1%'}:{height: '96.6%',width: '99%',top: '1.7%',left:' 0.5%'})">
+  <v-app 
+  class="vapp-fullscreen-background" 
+  :class="{ 'radius-before': !xs }"
+  :style="xs?
+  {height: '100%',width: '100%',top: '0',left:'0'}
+  :
+  (sm?{height: '98%',width: '98%',top: '1%',left:' 1%'}:{height: '96.6%',width: '99%',top: '1.7%',left:' 0.5%'})"
+  >
     <transition name="fade">
       <div class="loading" v-show="isloading">
         <loader></loader>
       </div>
     </transition>
-  <!--   <FluidCursor style="position: fixed;left: 0;top: 0;z-index: 1;" />  -->
-    <video autoplay loop muted class="video-bg" id="bg-video" ref="VdPlayer"
+    <!-- <FluidCursor style="position: fixed;left: 0;top: 0;z-index: 1;" /> -->
+
+    <video 
+      autoplay 
+      loop 
+      muted 
+      class="video-bg" 
+      id="bg-video" 
+      ref="VdPlayer"
     :style="xs?{height: '100%',width: '100%',top: '0',left:'0'}:(sm?{height: '98%',width: '98%',top: '1%',left:' 1%','border-radius': '16px'}:{height: '96.6%',width: '99%',top: '1.7%',left:' 0.5%','border-radius': '16px',})">
         <source :src=videosrc type="video/mp4">
     </video>
@@ -22,19 +36,39 @@
         @mouseleave="collapseSwitch"
       ></v-switch>
     </div>
-    
-    <div v-show="!isloading && !isClearScreen" :style="xs||sm?{'overflow-y': 'auto','overflow-x': 'hidden'}:{}">
+
+    <div 
+    v-show="!isloading && !isClearScreen" 
+    :style="xs||sm?{'overflow-y': 'auto','overflow-x': 'hidden'}:{}">
         <v-row>
             <v-col cols="12" md="4" lg="3" class="leleo-left" align="center">
-              <div :style="xs||sm?{'font-size':'2.3rem'}:{'display':'none'}" class="leleo-left-welcome">{{ configdata.welcometitle }}</div>  
-              <v-avatar class="leleo-left-avatar" :size="xs||sm?120:140" :style="xs||sm?{'margin-top': '0'}:{'margin-top': '2rem'}" @mouseenter="musicplayershow(1)" @mouseleave="musicplayershow(0)">
-                  <v-img :class="{'leleo-spin':isPlaying}"
-                  alt="Leleo"
-                  :src=configdata.avatar
-                  ></v-img>
+              <div 
+              :style="xs||sm?{'font-size':'2.3rem'}:{'display':'none'}" 
+              class="leleo-left-welcome">
+                {{ configdata.welcometitle }}
+              </div>
+              <v-avatar 
+                class="leleo-left-avatar" 
+                :size="xs||sm?140:160" 
+                :style="xs||sm?{'margin-top': '0'}
+                :
+                {'margin-top': '2rem'}" 
+                @mouseenter="musicplayershow(1)" 
+                @mouseleave="musicplayershow(0)"
+              >
+                  <v-img 
+                    :class="{'leleo-spin':isPlaying}"
+                    alt="Leleo"
+                    :src=configdata.avatar
+                  />
                   <!-- 由于当ismusicplayer显示后，fadein无效果，所以需要设置一个过渡动画 -->
                   <transition name="fade">
-                  <v-card v-show="ismusicplayer" class="musicplayer" :class="{'fade-in':ismusicplayer}" variant="tonal">
+                    <v-card 
+                      v-show="ismusicplayer" 
+                      class="musicplayer" 
+                      :class="{'fade-in':ismusicplayer}" 
+                      variant="tonal"
+                    >
                       <div v-if="audioLoading" class="loading-spinner">
                           <v-progress-circular indeterminate></v-progress-circular>
                       </div>
@@ -61,19 +95,14 @@
                   </transition>
                 </v-avatar>
 
-       
-               <v-card class="leleo-left-card my-6" variant="tonal" width="337" style="text-align: center;">
-               <!--  <template v-slot:title>
-                  <span class="leleo-card-title clock-font">{{ formattedTime }}</span>
-                </template>
-                <template v-slot:subtitle>
-                  <div style="display: flex; flex-direction: column; gap: 4px;">
-                    <span>{{ formattedDate }}</span>
-                    <span>{{ weekday }}</span>
-                  </div>
-                </template> -->
-                <CanvasClock  
-                  :size="337"
+               <v-card 
+               class="leleo-left-card my-6" 
+               variant="tonal" 
+               style="text-align: center;"
+               :width="clockSize"
+               >
+                <CanvasClock
+                  :size="clockSize"
                   :formattedTime="formattedTime"
                   :formattedDate="formattedDate"
                   :weekday="weekday"
@@ -81,50 +110,102 @@
                 />
               </v-card>
 
-                <v-container class="leleo-left-socialIconsContainer">
-                    <v-row align="center" justify="center">
-                    <v-col class="pa-1" cols="auto" v-for="item in socialPlatformIcons">
-                        <v-btn :size="xs?25:33" variant="tonal" color="var(--leleo-vcard-color)"
-                        class="ma-1 leleo-social-bticon"
-                        icon
-                        :href="item.link" target="_blank"
-                        >
-                    <v-icon :icon=item.icon :size="xs?20:25" class="social-bticon-icon"></v-icon></v-btn>
-                    </v-col>
-                    </v-row>
-
-                    <v-row align="center" justify="center" class="setting">
+                <!-- 图标 -->
+                <v-container class="leleo-left-socialIconsContainer">        
+                  <!-- 设置图标 -->
+                  <v-row align="center" justify="center" class="setting">
                     <v-col class="ma-1" cols="auto">
-                        <v-speed-dial
-                            :location="xs||sm ?'top center':'right center'"
-                            transition="slide-y-transition"
-                        >
+                      <v-speed-dial
+                        :location="xs||sm ?'top center':'right center'"
+                        transition="slide-y-transition"
+                      >
                         <template v-slot:activator="{ props: activatorProps }">
-                            <v-fab style="width: 2.5rem;height: 2.5rem;" color="var(--leleo-vcard-color)"
+                          <v-fab 
+                            style="width: 2.5rem;height: 2.5rem;" 
+                            color="var(--leleo-vcard-color)"
                             variant="tonal"
                             v-bind="activatorProps"
                             icon="mdi-cog"
-                            ></v-fab>
+                          />
                         </template>
-                        <v-btn variant="tonal" class="setbtn" key="1" icon="mdi-key-chain" @click="dialog1 = true" size="31" color="var(--leleo-vcard-color)"></v-btn>
-                        <v-btn variant="tonal" class="setbtn" key="2" icon="mdi-information" @click="dialog2 = true" size="31" color="var(--leleo-vcard-color)"></v-btn>
-                        <v-btn variant="tonal" class="setbtn" key="3" icon="$error" size="31" color="var(--leleo-vcard-color)"></v-btn>
-                        </v-speed-dial>
+                        <v-btn 
+                          variant="tonal" 
+                          class="setbtn" 
+                          key="1" 
+                          icon="mdi-key-chain" 
+                          @click="dialog1 = true" 
+                          size="31"
+                          color="var(--leleo-vcard-color)"
+                        />
+                        <v-btn 
+                          variant="tonal" 
+                          class="setbtn" 
+                          key="2" 
+                          icon="mdi-information" 
+                          @click="dialog2 = true" 
+                          size="31" 
+                          color="var(--leleo-vcard-color)"
+                        />
+                        <v-btn 
+                          variant="tonal" 
+                          class="setbtn" 
+                          key="3" 
+                          icon="$error" 
+                          size="31" 
+                          color="var(--leleo-vcard-color)"
+                        />
+                      </v-speed-dial>
                     </v-col>
-                    </v-row>
+                  </v-row>      
+
+                  <v-row align="center" justify="center">
+                    <v-col 
+                      class="pa-1" 
+                      cols="auto" 
+                      v-for="item in socialPlatformIcons" 
+                      :key="item.icon"
+                    > 
+                      <v-btn 
+                        :size="xs?25:33" 
+                        variant="tonal" 
+                        color="var(--leleo-vcard-color)"
+                        class="ma-1 leleo-social-bticon"
+                        icon
+                        :href="item.link" target="_blank"
+                      >
+                        <v-icon :icon=item.icon :size="xs?20:25" class="social-bticon-icon"></v-icon>
+                      </v-btn>
+                    </v-col>
+                  </v-row>
+            
+                  <v-col>
+                    <div class="filing-text-box" :style="`color:var(--leleo-vcard-color)`">
+                      <span v-for="item in configdata.statement" :key="item">
+                        {{ item }}
+                      </span>
+                    </div>                   
+                  </v-col>
                 </v-container>
             </v-col>
 
-            <v-col cols="12" md="8" lg="9" style="height: 100vh;" :style="xs||sm ?{}:{'overflow': 'auto'}">
-                <homeright :configdata=configdata :formattedTime=formattedTime 
-                :formattedDate=formattedDate :projectcards=projectcards></homeright>
+            <!-- 右边结构 -->
+            <v-col 
+              cols="12" 
+              md="8" 
+              lg="9" 
+              style="height: 100vh;" 
+              :style="xs||sm ?{}:{'overflow': 'auto'}"
+            >
+                <homeright :configdata="configdata" :formattedTime="formattedTime"
+                :formattedDate="formattedDate" :projectcards="projectcards"></homeright>
             </v-col>
         </v-row>
     </div>
+
     <v-dialog
         v-model="dialog1"
         width="1000"
-        heihght="700"
+        height="700"
       >
       <v-card elevation="3" style="backdrop-filter: blur(10px);">
         <v-tabs
@@ -142,14 +223,14 @@
               class="text-none"
             ></v-tab>
           </template>
-          
+
           <template v-slot:item="{ item }">
             <v-tabs-window-item :value="item.value" class="pa-4">
               <div v-if="item.value=='tab-3' && musicinfoLoading" class="loading-spinner" align="center">
                   <v-progress-circular indeterminate></v-progress-circular>
               </div>
               <!-- 通过组件绑定不同tab项的组件 -->
-              <component v-if="item.value!='tab-3' || (item.value=='tab-3' && !musicinfoLoading)" :is=item.component @cancel="handleCancel" 
+              <component v-if="item.value!='tab-3' || (item.value=='tab-3' && !musicinfoLoading)" :is="item.component" @cancel="handleCancel"
               :musicinfo="item.value=='tab-3'?musicinfo:[]"
               :currentIndex="item.value=='tab-3'?playlistIndex:null"
               :isPlaying="item.value=='tab-3'?isPlaying:null"
@@ -169,7 +250,7 @@
       <v-dialog
         v-model="dialog2"
         width="700"
-        heihght="500"
+        height="500"
       >
       <v-card class="ma-3 pa-2" hover
           variant="tonal"
@@ -190,9 +271,9 @@
                 <span class="leleo-card-subtitle">本页基于以下技术及服务搭建</span>
               </template>
               <div>
-                <v-tooltip  v-for="item in stackicons" v-model="item.model" location="top">
+                <v-tooltip  v-for="item in stackicons" :key="item.icon" v-model="item.model" location="top">
                   <template v-slot:activator="{ props }">
-                    <v-btn icon v-bind="props" :color=item.color rounded="lg" class="ma-1 stack-btn" size="35">
+                    <v-btn icon v-bind="props" :color="item.color" rounded="lg" class="ma-1 stack-btn" size="35">
                       <v-icon size="25" color="white">{{item.icon}}</v-icon>
                     </v-btn>
                   </template>
@@ -251,7 +332,7 @@
             </v-card>
 
             <p class="ma-6">
-              <span v-for="item in configdata.statement">
+              <span v-for="item in configdata.statement" :key="item">
                 {{ item }}<br>
               </span>
             </p>
@@ -261,11 +342,418 @@
   </v-app>
 </template>
 
-<script src="./app.js">
-const IMG_CDN = import.meta.env.VITE_IMG_CDN
+<script setup>
+// --- Import ---
+import { ref, reactive, computed, onMounted, onBeforeUnmount, watch } from 'vue';
+import { useDisplay } from 'vuetify';
+import homeright from '../src/components/hoemright.vue';
+import typewriter from './components/typewriter.vue';
+import tab1 from './components/tabs/tab1.vue';
+import tab2 from './components/tabs/tab2.vue';
+import tab3 from './components/tabs/tab3.vue';
+import loader from './components/loader.vue';
+import spline from './components/spline/index.vue';
+import config from './config.js';
+import { getCookie } from './utils/cookieUtils.js';
+import { setMeta,getFormattedTime,getFormattedDate,dataConsole } from './utils/common.js';
+import FluidCursor from './components/fluidCursor/index.vue';
+import CanvasClock from './components/CanvasClock.vue';
+
+// --- Constants ---
+const IMG_CDN = import.meta.env.VITE_IMG_CDN;
 const sceneUrl = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
+
+// --- Vuetify Display (Breakpoints) ---
+const { xs, sm, md, lg, xl } = useDisplay();
+
+// --- Data (Reactive Refs and Reactive Objects) ---
+const isloading = ref(true);
+const isClearScreen = ref(false);
+const formattedTime = ref("");
+const formattedDate = ref("");
+const weekday = ref('');
+const configdata = ref(config);
+const dialog1 = ref(false);
+const dialog2 = ref(false);
+const personalizedtags = ref(null);
+const videosrc = ref('');
+const ismusicplayer = ref(false);
+const isPlaying = ref(false);
+const playlistIndex = ref(0);
+const audioLoading = ref(false);
+const musicinfo = ref(null);
+const musicinfoLoading = ref(false);
+const lyrics = ref({});
+const socialPlatformIcons = ref(null);
+const isExpanded = ref(false);
+const stackicons = reactive([
+  {icon:"mdi-vuejs",color:"green", model: false,tip: 'vue'},
+  {icon:"mdi-language-javascript",color:"#CAD300", model: false,tip: 'javascript'},
+  {icon:"mdi-language-css3",color:"blue", model: false,tip: 'css'},
+  {icon:"mdi-language-html5",color:"red", model: false,tip: 'html'},
+  {icon:"$vuetify",color:"#1697F6", model: false,tip: 'vuetify'},
+]);
+const projectcards = ref(null);
+const tab = ref(null);
+const tabs = reactive([
+  {
+    icon: 'mdi-pencil-plus',
+    text: '样式预览',
+    value: 'tab-1',
+    component: tab1,
+  },
+  {
+    icon: 'mdi-wallpaper',
+    text: '背景预览',
+    value: 'tab-2',
+    component: tab2,
+  },
+  {
+    icon: 'mdi-music-circle-outline',
+    text: '音乐播放',
+    value: 'tab-3',
+    component: tab3,
+  },
+]);
+
+// --- Computed Properties ---
+const currentSong = computed(() => {
+  return musicinfo.value?.[playlistIndex.value];
+});
+
+// --- Refs for DOM Elements ---
+const VdPlayer = ref(null);
+const audioPlayer = ref(null);
+const audiotitle = ref(null);
+const audioauthor = ref(null);
+
+// --- Computed Properties based on breakpoints ---
+const clockSize = computed(() => {
+    if (xs.value) return 337; // xs 尺寸
+    if (sm.value) return 380; // sm 尺寸
+    if (md.value) return 250; // md 尺寸
+    if (lg.value) return 280; // lg 尺寸
+    if (xl.value) return 300; // xl 尺寸
+    return 337; // 默认情况
+});
+
+// --- Methods ---
+const setMetaFunc = setMeta;
+const getFormattedTimeFunc = getFormattedTime;
+const getFormattedDateFunc = getFormattedDate;
+const dataConsoleFunc = dataConsole;
+
+// --- Helper Functions ---
+function setMainProperty(imageurl) {
+  const root = document.documentElement;
+    let watchBg = getCookie("watchbg");
+   if(watchBg){
+    configdata.value.watchConfig.faceImage = watchBg.watch
+   }
+
+  let leleodata = getCookie("leleodata");
+  if(leleodata){
+    root.style.setProperty('--leleo-welcomtitle-color', `${leleodata.color.welcometitlecolor}`);
+    root.style.setProperty('--leleo-vcard-color', `${leleodata.color.themecolor}`);
+    root.style.setProperty('--leleo-brightness', `${leleodata.brightness}%`);
+    root.style.setProperty('--leleo-blur', `${leleodata.blur}px`);
+  }else{
+    root.style.setProperty('--leleo-welcomtitle-color', `${configdata.value.color.welcometitlecolor}`);
+    root.style.setProperty('--leleo-vcard-color', `${configdata.value.color.themecolor}`);
+    root.style.setProperty('--leleo-brightness', `${configdata.value.brightness}%`);
+    root.style.setProperty('--leleo-blur', `${configdata.value.blur}px`);
+  }
+
+  let leleodatabackground = getCookie("leleodatabackground");
+  if(leleodatabackground){
+    if(xs.value){
+      if(leleodatabackground.mobile.type == "pic"){
+        root.style.setProperty('--leleo-background-image-url', `url('${leleodatabackground.mobile.datainfo.url}')`);
+        imageurl = leleodatabackground.mobile.datainfo.url;
+        return imageurl;
+      }else{
+        videosrc.value = leleodatabackground.mobile.datainfo.url;
+      }
+    }else{
+      if(leleodatabackground.pc.type == "pic"){
+        root.style.setProperty('--leleo-background-image-url', `url('${leleodatabackground.pc.datainfo.url}')`);
+        imageurl = leleodatabackground.pc.datainfo.url;
+        return imageurl;
+      }else{
+        videosrc.value = leleodatabackground.pc.datainfo.url;
+      }
+    }
+
+  }else{
+    if(xs.value){
+      if(configdata.value.background.mobile.type == "pic"){
+        root.style.setProperty('--leleo-background-image-url', `url('${configdata.value.background.mobile.datainfo.url}')`);
+        imageurl = configdata.value.background.mobile.datainfo.url;
+        return imageurl;
+      }else{
+        videosrc.value = configdata.value.background.mobile.datainfo.url;
+      }
+    }else{
+      if(configdata.value.background.pc.type == "pic"){
+        root.style.setProperty('--leleo-background-image-url', `url('${configdata.value.background.pc.datainfo.url}')`);
+        imageurl = configdata.value.background.pc.datainfo.url;
+        return imageurl;
+      }else{
+        videosrc.value = configdata.value.background.pc.datainfo.url;
+      }
+
+    }
+  }
+}
+
+function projectcardsShow(key){
+  projectcards.value.forEach((item,index)=>{
+    if(index!= key){
+      item.show = false;
+    }
+  })
+}
+
+function handleCancel(){
+  dialog1.value = false;
+}
+
+function jump(url){
+  window.open(url, '_blank').focus();
+}
+
+async function getMusicInfo(){
+  musicinfoLoading.value = true;
+  try {
+    const response = await fetch(`https://api.i-meto.com/meting/api?server=${configdata.value.musicPlayer.server}&type=${configdata.value.musicPlayer.type}&id=${configdata.value.musicPlayer.id}`
+    );
+    if (!response.ok) {
+      throw new Error('网络请求失败');
+    }
+    musicinfo.value = await response.json();
+    musicinfoLoading.value = false;
+  } catch (error) {
+    console.error('请求失败:', error);
+  }
+}
+
+// --- Push to Baidu ---
+async function pushBaiDu() {
+  try {
+    const response = await fetch('https://www.zaiyong.top/api/push-baidu', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        url: location.href
+      })
+    });
+    const result = await response.json();
+    // Optionally handle result
+  } catch (error) {
+    console.error('推送失败:', error);
+  }
+}
+
+function musicplayershow(val) {
+  ismusicplayer.value = val;
+}
+
+function setupAudioListener() {
+  if (audioPlayer.value) {
+    audioPlayer.value.addEventListener('ended', nextTrack);
+  }
+}
+
+function togglePlay() {
+  if (!isPlaying.value) {
+    if (audioPlayer.value) {
+      audioPlayer.value.play();
+    }
+    // isVdMuted = true; // Not directly used in the original code, might be a typo
+  } else {
+    if (audioPlayer.value) {
+      audioPlayer.value.pause();
+    }
+    // isVdMuted = false; // Not directly used in the original code, might be a typo
+  }
+  isPlaying.value = !musicinfoLoading.value && !isPlaying.value;
+}
+
+function previousTrack() {
+  playlistIndex.value = playlistIndex.value > 0 ? playlistIndex.value - 1 : (musicinfo.value?.length || 1) - 1;
+  updateAudio();
+}
+
+function nextTrack() {
+  playlistIndex.value = playlistIndex.value < (musicinfo.value?.length || 1) - 1 ? playlistIndex.value + 1 : 0;
+  updateAudio();
+}
+
+function updateAudio() {
+  if (audioPlayer.value && currentSong.value) {
+    audioPlayer.value.src = currentSong.value.url;
+    if (audiotitle.value) audiotitle.value.innerText = currentSong.value.title;
+    if (audioauthor.value) audioauthor.value.innerText = currentSong.value.author;
+    isPlaying.value = true;
+    audioPlayer.value.play();
+  }
+}
+
+function updateCurrentIndex(index) {
+  playlistIndex.value = index;
+  updateAudio();
+}
+
+function updateIsPlaying(isPlayingVal) {
+  isPlaying.value = isPlayingVal;
+}
+
+function updateLyrics(lyricsVal){
+  lyrics.value = lyricsVal;
+}
+
+// 监听等待事件（缓冲不足）
+function onWaiting() {
+  audioLoading.value = true;
+}
+
+// 监听可以播放事件（缓冲足够）
+function onCanPlay() {
+  audioLoading.value = false;
+}
+
+function expandSwitch() {
+  isExpanded.value = true;
+}
+
+function collapseSwitch() {
+  isExpanded.value = false;
+}
+
+// --- Lifecycle Hooks ---
+onMounted(async () => {
+  if(import.meta.env.VITE_CONFIG){
+    configdata.value = JSON.parse(import.meta.env.VITE_CONFIG);
+  }
+  projectcards.value = configdata.value.projectcards;
+  socialPlatformIcons.value = configdata.value.socialPlatformIcons;
+  personalizedtags.value = configdata.value.tags;
+  isloading.value = true;
+
+  let imageurl = "";
+  dataConsoleFunc();
+  setMetaFunc(configdata.value.metaData.title,configdata.value.metaData.description,configdata.value.metaData.keywords,configdata.value.metaData.icon);
+
+  imageurl = setMainProperty(imageurl);
+  console.log("使用环境变量配置覆盖默认配置222",imageurl);
+
+  // --- Async Load Images/Video ---
+  const loadImage = () => {
+    const imageUrls = [
+      configdata.value.avatar,
+      ...configdata.value.projectcards.map(item => item.img)
+    ];
+    return new Promise((resolve, reject) => {
+      const imagePromises = imageUrls.map((url) => {
+        return new Promise((resolve, reject) => {
+            const imgs = new Image();
+            imgs.src = url;
+            imgs.onload = () => resolve();
+            imgs.onerror = (err) => reject(err);
+        });
+      })
+
+      // 设置超时机制：2.5秒
+      const timeoutPromise = new Promise((resolve) => {
+        setTimeout(() => {
+          resolve();
+        }, 2500);
+      });
+
+      // 等待所有图片加载完成或超时
+      Promise.race([Promise.all(imagePromises), timeoutPromise]).then(()=>{
+        if(imageurl){
+          const img = new Image();
+          img.src = imageurl;
+          // resolve() 函数通将一个 Promise 对象从未完成状态转变为已完成状态
+          img.onload = () => {resolve();};
+          img.onerror = (err) => {reject(err);};
+        }else{
+          if (VdPlayer.value) {
+            VdPlayer.value.onloadedmetadata = () => {
+              setTimeout(() => {}, "200");
+              resolve();
+            };
+            VdPlayer.value.onerror = (err) => {resolve();};
+          } else {
+            resolve(); // Fallback if VdPlayer not available yet
+          }
+        }
+      })
+    });
+  };
+
+  loadImage().then(() => {
+    formattedTime.value = getFormattedTimeFunc(new Date());
+    formattedDate.value = getFormattedDateFunc(new Date())[0];
+    weekday.value = getFormattedDateFunc(new Date())[1];
+    setTimeout(() => {
+      isloading.value = false;
+    }, "500");
+  }).catch((err) => {
+    console.error('壁纸加载失败:', err);
+    setTimeout(() => {
+      isloading.value = false;
+    }, "100");
+  });
+
+  setInterval(() => {
+    formattedTime.value = getFormattedTimeFunc(new Date());
+  }, 1000);
+
+  await getMusicInfo();  //获取音乐数据
+  setupAudioListener();  //设置 ended 事件监听器，当歌曲播放结束时自动调用 nextTrack 方法。
+  pushBaiDu()
+});
+
+onBeforeUnmount(() => {
+  // 在组件销毁前移除事件监听器，防止内存泄漏。
+  if (audioPlayer.value) {
+    audioPlayer.value.removeEventListener('ended', nextTrack);
+  }
+});
+
+// --- Watchers ---
+watch(isClearScreen, (val) => {
+  if(!videosrc.value){
+    return
+  }
+  if(val){
+    if (VdPlayer.value) {
+      VdPlayer.value.style.zIndex = 0;
+      VdPlayer.value.controls = true;
+    }
+  }else{
+    if (VdPlayer.value) {
+      VdPlayer.value.style.zIndex = -100;
+      VdPlayer.value.controls = false;
+    }
+  }
+});
+
+watch(audioLoading, (val) => {
+  isPlaying.value = !val;
+});
+
+// --- Export for Composition API usage (optional if needed outside this component) ---
+// The component's logic is fully encapsulated within the <script setup> block.
+// If you need to expose anything, you can do it like this:
+// defineExpose({ /* exposed properties/methods */ });
 </script>
+
 <style scoped>
-  @import url(/css/app.less);
-  @import url(/css/mobile.less);
+@import url(/css/app.less);
+@import url(/css/mobile.less);
 </style>

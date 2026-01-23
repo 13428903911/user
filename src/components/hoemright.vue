@@ -50,12 +50,15 @@
           </template>
         </v-text-field>
 
-        <typewriter class="ma-3 d-flex align-center justify-center" style="min-height: 100px" />
+        <typewriter 
+        class="ma-3 d-flex align-center justify-center" 
+        style="min-height: 100px" 
+        />
       </v-col>
     </v-row>
 
     <!-- 项目卡片 -->
-    <v-chip class="mt-3 ml-3 mb-9" prepend-icon="mdi-webhook" size="large" style="color: var(--leleo-vcard-color)">
+    <v-chip class="mt-3 ml-3 mb-3" prepend-icon="mdi-webhook" size="large" style="color: var(--leleo-vcard-color)">
       功能入口
     </v-chip>
     <v-container>
@@ -66,7 +69,7 @@
           cols="6"
           md="4"
           lg="3"
-          :style="xs ? {'padding': '6px 6px 30px 6px'} : {'padding': '12px 12px 36px 12px'}"
+          :style="xs ? {'padding': '6px 6px 30px 6px'} : {'padding': '12px'}"
           style="position: relative;"
           class="loop-list preserve-3d"
         >
@@ -236,10 +239,10 @@ onMounted(async () => {
   top:0%;
   z-index: 1;
   transform: translateZ(50px);
+  transition: transform 0.3s ease;
 }
 .preserve-3d:hover .card-img{
   transform: translateZ(150px) !important;
-  transition: transform 0.3s ease;
   transform: scale(2.6);
 }
 .card-text,.card-subtitle,.card-title{
@@ -249,7 +252,6 @@ onMounted(async () => {
 .preserve-3d:hover .card-text,
 .preserve-3d:hover .card-subtitle {
   transform: translateZ(30px);
-  transition: transform 0.3s ease;
 }
  .card-img-xs { height: 90px; }
 .card-img-sm { height: 100px; }

@@ -111,7 +111,6 @@
   justify-content: space-around;
 }
 .vapp-fullscreen-background .leleo-left-welcome {
-  margin-top: 10px;
   width: 100%;
   color: var(--leleo-welcomtitle-color);
   padding: 0 2rem;
