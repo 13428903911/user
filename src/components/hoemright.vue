@@ -101,7 +101,19 @@
             </v-card-subtitle>
 
             <v-card-actions class="preserve-3d" :style="xs || sm || md ? {'padding': '0', 'min-height': '0', 'height': '2.5rem'} : {'min-height': '0', 'height': '2.8rem'}">
-              <v-btn :href="item.url"  class="card-text" target="_blank" :text="item.go"></v-btn>
+              <v-btn
+                v-if="item.openSameTab"
+                class="card-text"
+                :text="item.go"
+                @click="openInSameTab(item.url)"
+              />
+              <v-btn
+                v-else
+                :href="item.url"
+                class="card-text"
+                target="_blank"
+                :text="item.go"
+              />
               <v-spacer></v-spacer>
               <v-btn
                 :icon="item.show ? 'mdi-chevron-up' : 'mdi-chevron-down'"
@@ -164,9 +176,18 @@ const isUrl = computed(() => {
 // --- 方法 ---
 const toggleProject = (item, key) => {
   item.show = !item.show
-  projectcards.value.forEach((_, i) => {
-    if (i !== key) _.show = false
+  props.projectcards?.forEach((card, i) => {
+    if (i !== key) card.show = false
   })
+}
+
+const openInSameTab = (url) => {
+  if (!url) return
+  try {
+    window.location.assign(new URL(url, window.location.href).href)
+  } catch {
+    window.location.href = url
+  }
 }
 
 const performSearch = () => {

@@ -296,6 +296,17 @@ const config = {
 			text: "厌倦了Word里调整格式到崩溃？简历生成器来拯救你！只需填写信息，选择模板，一键生成专业简历。支持实时预览、多格式导出，还能生成专属简历二维码。让找工作也变得赛博朋克！", 
 			url: `https://www.zaiyong.top/im/resume?t=${Date.now()}`, 
 			show: false // 设为true可显示
+		},
+		{
+			go: "🤖 对话",
+			img: `${import.meta.env.VITE_IMG_CDN}/ai-chat-cover.jpg`,
+			threeUrl: `${import.meta.env.VITE_IMG_CDN}/ai-chat-three.png`,
+			title: "AI 对话",
+			subtitle: "「通义千问 · 多轮对话」",
+			text: "在本站打开独立对话页，和通义千问聊聊技术、文案或日常问题；支持连续追问，发送后会有加载提示。需在本机配置 API Key（.env.local）。",
+			url: "?page=ai-chat",
+			openSameTab: true,
+			show: false
 		}
 	],
 	statement: [

@@ -8,6 +8,8 @@
   :
   (sm?{height: '98%',width: '98%',top: '1%',left:' 1%'}:{height: '96.6%',width: '99%',top: '1.7%',left:' 0.5%'})"
   >
+    <AiChatPage v-if="isAiChatPage" />
+    <template v-else>
     <transition name="fade">
       <div class="loading" v-show="isloading">
         <loader></loader>
@@ -339,6 +341,7 @@
           </div>
         </v-card>
     </v-dialog>
+    </template>
   </v-app>
 </template>
 
@@ -351,6 +354,7 @@ import typewriter from './components/typewriter.vue';
 import tab1 from './components/tabs/tab1.vue';
 import tab2 from './components/tabs/tab2.vue';
 import tab3 from './components/tabs/tab3.vue';
+import AiChatPage from './components/AiChatPage.vue';
 import loader from './components/loader.vue';
 import spline from './components/spline/index.vue';
 import config from './config.js';
@@ -419,6 +423,11 @@ const tabs = reactive([
 // --- Computed Properties ---
 const currentSong = computed(() => {
   return musicinfo.value?.[playlistIndex.value];
+});
+
+const isAiChatPage = computed(() => {
+  if (typeof window === 'undefined') return false;
+  return new URLSearchParams(window.location.search).get('page') === 'ai-chat';
 });
 
 // --- Refs for DOM Elements ---
@@ -634,6 +643,7 @@ function collapseSwitch() {
 
 // --- Lifecycle Hooks ---
 onMounted(async () => {
+  if (isAiChatPage.value) return;
   if(import.meta.env.VITE_CONFIG){
     configdata.value = JSON.parse(import.meta.env.VITE_CONFIG);
   }
