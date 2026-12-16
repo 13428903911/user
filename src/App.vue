@@ -45,16 +45,19 @@
         <v-row>
             <v-col cols="12" md="4" lg="3" class="leleo-left" align="center">
               <div 
-              :style="xs||sm?{'font-size':'2.3rem'}:{'display':'none'}" 
-              class="leleo-left-welcome">
-                {{ configdata.welcometitle }}
+              :style="xs||sm?{'font-size':'1.9rem','margin-top':'0.75rem'}:{'display':'none'}" 
+              class="leleo-left-welcome leleo-welcome">
+                <span class="welcome-prefix">{{ welcomeParts.prefix }}</span>
+                <span class="welcome-name">{{ welcomeParts.name }}</span>
+                <span class="welcome-emoji">👋</span>
               </div>
+              <div class="avatar-stage" :style="xs||sm?{'margin-top': '0'}:{'margin-top': '2rem'}">
+                <span class="avatar-glow"></span>
+                <span class="avatar-orbit"></span>
+                <span class="avatar-orbit avatar-orbit-back"></span>
               <v-avatar 
                 class="leleo-left-avatar" 
                 :size="xs||sm?140:160" 
-                :style="xs||sm?{'margin-top': '0'}
-                :
-                {'margin-top': '2rem'}" 
                 @mouseenter="musicplayershow(1)" 
                 @mouseleave="musicplayershow(0)"
               >
@@ -96,97 +99,86 @@
                   </v-card>
                   </transition>
                 </v-avatar>
+              </div>
 
-               <v-card 
-               class="leleo-left-card my-6" 
-               variant="tonal" 
-               style="text-align: center;"
-               :width="clockSize"
-               >
-                <CanvasClock
-                  :size="clockSize"
-                  :formattedTime="formattedTime"
-                  :formattedDate="formattedDate"
-                  :weekday="weekday"
-                  :config="configdata.watchConfig"
-                />
-              </v-card>
+              <!-- 标签 -->
+              <div class="leleo-tags leleo-avatar-tags">
+                <span
+                  v-for="(tag, index) in tagList"
+                  :key="`${index}-${tag.text}`"
+                  class="leleo-tag"
+                  :style="{ '--tag-color': tag.color || '#7dd3fc' }"
+                >
+                  <v-icon v-if="tag.icon" :icon="tag.icon" size="15" class="leleo-tag-icon" />
+                  <span class="leleo-tag-text">{{ tag.text }}</span>
+                </span>
+              </div>
+
+              <HotNews class="leleo-hotnews" :style="hotNewsStyle" />
 
                 <!-- 图标 -->
-                <v-container class="leleo-left-socialIconsContainer">        
-                  <!-- 设置图标 -->
-                  <v-row align="center" justify="center" class="setting">
-                    <v-col class="ma-1" cols="auto">
-                      <v-speed-dial
-                        :location="xs||sm ?'top center':'right center'"
-                        transition="slide-y-transition"
-                      >
-                        <template v-slot:activator="{ props: activatorProps }">
-                          <v-fab 
-                            style="width: 2.5rem;height: 2.5rem;" 
-                            color="var(--leleo-vcard-color)"
-                            variant="tonal"
-                            v-bind="activatorProps"
-                            icon="mdi-cog"
-                          />
-                        </template>
-                        <v-btn 
-                          variant="tonal" 
-                          class="setbtn" 
-                          key="1" 
-                          icon="mdi-key-chain" 
-                          @click="dialog1 = true" 
-                          size="31"
-                          color="var(--leleo-vcard-color)"
-                        />
-                        <v-btn 
-                          variant="tonal" 
-                          class="setbtn" 
-                          key="2" 
-                          icon="mdi-information" 
-                          @click="dialog2 = true" 
-                          size="31" 
-                          color="var(--leleo-vcard-color)"
-                        />
-                        <v-btn 
-                          variant="tonal" 
-                          class="setbtn" 
-                          key="3" 
-                          icon="$error" 
-                          size="31" 
-                          color="var(--leleo-vcard-color)"
-                        />
-                      </v-speed-dial>
-                    </v-col>
-                  </v-row>      
-
-                  <v-row align="center" justify="center">
-                    <v-col 
-                      class="pa-1" 
-                      cols="auto" 
-                      v-for="item in socialPlatformIcons" 
+                <v-container class="leleo-left-socialIconsContainer">
+                  <div class="leleo-icon-bar">
+                    <v-btn
+                      v-for="item in socialPlatformIcons"
                       :key="item.icon"
-                    > 
-                      <v-btn 
-                        :size="xs?25:33" 
-                        variant="tonal" 
+                      :size="xs ? 25 : 31"
+                      variant="tonal"
+                      color="var(--leleo-vcard-color)"
+                      class="leleo-social-bticon"
+                      icon
+                      :href="item.link"
+                      target="_blank"
+                    >
+                      <v-icon :icon="item.icon" :size="xs ? 18 : 22" class="social-bticon-icon"></v-icon>
+                    </v-btn>
+
+                    <!-- 设置图标放在最后 -->
+                    <v-speed-dial
+                      class="setting"
+                      location="right center"
+                      transition="slide-x-transition"
+                    >
+                      <template v-slot:activator="{ props: activatorProps }">
+                        <v-btn
+                          class="leleo-setting-fab"
+                          :size="xs ? 25 : 31"
+                          color="var(--leleo-vcard-color)"
+                          variant="tonal"
+                          icon
+                          v-bind="activatorProps"
+                        >
+                          <v-icon icon="mdi-cog" :size="xs ? 18 : 22" />
+                        </v-btn>
+                      </template>
+                      <v-btn
+                        variant="tonal"
+                        class="setbtn"
+                        key="1"
+                        icon="mdi-key-chain"
+                        @click="dialog1 = true"
+                        size="31"
                         color="var(--leleo-vcard-color)"
-                        class="ma-1 leleo-social-bticon"
-                        icon
-                        :href="item.link" target="_blank"
-                      >
-                        <v-icon :icon=item.icon :size="xs?20:25" class="social-bticon-icon"></v-icon>
-                      </v-btn>
-                    </v-col>
-                  </v-row>
-            
-                  <v-col>
-                    <div class="filing-text-box" :style="`color:var(--leleo-vcard-color)`">
-                      <span v-for="item in configdata.statement" :key="item">
-                        {{ item }}
-                      </span>
-                    </div>                   
-                  </v-col>
+                      />
+                      <v-btn
+                        variant="tonal"
+                        class="setbtn"
+                        key="2"
+                        icon="mdi-information"
+                        @click="dialog2 = true"
+                        size="31"
+                        color="var(--leleo-vcard-color)"
+                      />
+                      <v-btn
+                        variant="tonal"
+                        class="setbtn"
+                        key="3"
+                        icon="$error"
+                        size="31"
+                        color="var(--leleo-vcard-color)"
+                      />
+                    </v-speed-dial>
+                  </div>
                 </v-container>
             </v-col>
 
@@ -198,8 +190,7 @@
               style="height: 100vh;" 
               :style="xs||sm ?{}:{'overflow': 'auto'}"
             >
-                <homeright :configdata="configdata" :formattedTime="formattedTime"
-                :formattedDate="formattedDate" :projectcards="projectcards"></homeright>
+                <homeright :configdata="configdata" :projectcards="projectcards"></homeright>
             </v-col>
         </v-row>
     </div>
@@ -347,7 +338,7 @@
 
 <script setup>
 // --- Import ---
-import { ref, reactive, computed, onMounted, onBeforeUnmount, watch } from 'vue';
+import { ref, reactive, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue';
 import { useDisplay } from 'vuetify';
 import homeright from '../src/components/hoemright.vue';
 import typewriter from './components/typewriter.vue';
@@ -359,9 +350,9 @@ import loader from './components/loader.vue';
 import spline from './components/spline/index.vue';
 import config from './config.js';
 import { getCookie } from './utils/cookieUtils.js';
-import { setMeta,getFormattedTime,getFormattedDate,dataConsole } from './utils/common.js';
+import { setMeta,dataConsole } from './utils/common.js';
 import FluidCursor from './components/fluidCursor/index.vue';
-import CanvasClock from './components/CanvasClock.vue';
+import HotNews from './components/HotNews.vue';
 
 // --- Constants ---
 const IMG_CDN = import.meta.env.VITE_IMG_CDN;
@@ -373,9 +364,6 @@ const { xs, sm, md, lg, xl } = useDisplay();
 // --- Data (Reactive Refs and Reactive Objects) ---
 const isloading = ref(true);
 const isClearScreen = ref(false);
-const formattedTime = ref("");
-const formattedDate = ref("");
-const weekday = ref('');
 const configdata = ref(config);
 const dialog1 = ref(false);
 const dialog2 = ref(false);
@@ -436,29 +424,78 @@ const audioPlayer = ref(null);
 const audiotitle = ref(null);
 const audioauthor = ref(null);
 
-// --- Computed Properties based on breakpoints ---
-const clockSize = computed(() => {
-    if (xs.value) return 337; // xs 尺寸
-    if (sm.value) return 380; // sm 尺寸
-    if (md.value) return 250; // md 尺寸
-    if (lg.value) return 280; // lg 尺寸
-    if (xl.value) return 300; // xl 尺寸
-    return 337; // 默认情况
+const welcomeParts = computed(() => {
+  const title = configdata.value?.welcometitle || '';
+  const lastSpace = title.lastIndexOf(' ');
+  if (lastSpace <= 0) return { prefix: title, name: '' };
+  const beforeLast = title.slice(0, lastSpace);
+  const secondLastSpace = beforeLast.lastIndexOf(' ');
+  if (secondLastSpace <= 0) return { prefix: title, name: '' };
+  return {
+    prefix: title.slice(0, secondLastSpace + 1),
+    name: title.slice(secondLastSpace + 1),
+  };
 });
+
+const tagList = computed(() => {
+  const tags = configdata.value?.tags || [];
+  return tags.map((tag) => (typeof tag === 'string' ? { text: tag } : tag));
+});
+
+// --- HotNews 与右侧两行卡片对齐 ---
+const hotNewsStyle = ref({});
+let hotNewsObserver = null;
+
+function syncHotNewsLayout() {
+  if (xs.value || sm.value || md.value) {
+    hotNewsStyle.value = {};
+    return;
+  }
+  const leftEl = document.querySelector('.leleo-left');
+  const gridEl = document.querySelector('.project-card-container .v-row');
+  const hotEl = document.querySelector('.leleo-hotnews');
+  if (!leftEl || !gridEl || !hotEl) return;
+  const cards = gridEl.querySelectorAll('.project-card');
+  if (!cards.length) return;
+
+  const leftRect = leftEl.getBoundingClientRect();
+  const firstRect = cards[0].getBoundingClientRect();
+  const lastRect = cards[cards.length - 1].getBoundingClientRect();
+  if (!firstRect.height || !lastRect.height) return;
+
+  const targetHeight = Math.round(lastRect.bottom - firstRect.top);
+  const desiredTop = Math.round(firstRect.top - leftRect.top);
+
+  const currentMarginTop = parseFloat(hotNewsStyle.value.marginTop || 0);
+  const hotRect = hotEl.getBoundingClientRect();
+  const naturalTop = Math.round(hotRect.top - leftRect.top - currentMarginTop);
+  const marginTop = Math.max(12, desiredTop - naturalTop);
+
+  hotNewsStyle.value = {
+    height: `${targetHeight}px`,
+    marginTop: `${marginTop}px`,
+  };
+}
+
+function setupHotNewsObserver() {
+  if (hotNewsObserver) {
+    hotNewsObserver.disconnect();
+    hotNewsObserver = null;
+  }
+  const gridEl = document.querySelector('.project-card-container .v-row');
+  if (!gridEl) return;
+  hotNewsObserver = new ResizeObserver(() => syncHotNewsLayout());
+  hotNewsObserver.observe(gridEl);
+  syncHotNewsLayout();
+}
 
 // --- Methods ---
 const setMetaFunc = setMeta;
-const getFormattedTimeFunc = getFormattedTime;
-const getFormattedDateFunc = getFormattedDate;
 const dataConsoleFunc = dataConsole;
 
 // --- Helper Functions ---
 function setMainProperty(imageurl) {
   const root = document.documentElement;
-    let watchBg = getCookie("watchbg");
-   if(watchBg){
-    configdata.value.watchConfig.faceImage = watchBg.watch
-   }
 
   let leleodata = getCookie("leleodata");
   if(leleodata){
@@ -651,6 +688,7 @@ onMounted(async () => {
   socialPlatformIcons.value = configdata.value.socialPlatformIcons;
   personalizedtags.value = configdata.value.tags;
   isloading.value = true;
+  nextTick(() => setupHotNewsObserver());
 
   let imageurl = "";
   dataConsoleFunc();
@@ -706,22 +744,23 @@ onMounted(async () => {
   };
 
   loadImage().then(() => {
-    formattedTime.value = getFormattedTimeFunc(new Date());
-    formattedDate.value = getFormattedDateFunc(new Date())[0];
-    weekday.value = getFormattedDateFunc(new Date())[1];
     setTimeout(() => {
       isloading.value = false;
+      nextTick(() => {
+        setupHotNewsObserver();
+        setTimeout(syncHotNewsLayout, 300);
+      });
     }, "500");
   }).catch((err) => {
     console.error('壁纸加载失败:', err);
     setTimeout(() => {
       isloading.value = false;
+      nextTick(() => {
+        setupHotNewsObserver();
+        setTimeout(syncHotNewsLayout, 300);
+      });
     }, "100");
   });
-
-  setInterval(() => {
-    formattedTime.value = getFormattedTimeFunc(new Date());
-  }, 1000);
 
   await getMusicInfo();  //获取音乐数据
   setupAudioListener();  //设置 ended 事件监听器，当歌曲播放结束时自动调用 nextTrack 方法。
@@ -732,6 +771,10 @@ onBeforeUnmount(() => {
   // 在组件销毁前移除事件监听器，防止内存泄漏。
   if (audioPlayer.value) {
     audioPlayer.value.removeEventListener('ended', nextTrack);
+  }
+  if (hotNewsObserver) {
+    hotNewsObserver.disconnect();
+    hotNewsObserver = null;
   }
 });
 

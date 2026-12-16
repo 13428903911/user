@@ -7,14 +7,13 @@ import loader from './components/loader.vue';
 import spline from './components/spline/index.vue';
 import config from './config.js';
 import { getCookie } from './utils/cookieUtils.js';
-import { setMeta,getFormattedTime,getFormattedDate,dataConsole } from './utils/common.js';
+import { setMeta,dataConsole } from './utils/common.js';
 import { useDisplay } from 'vuetify'
 import FluidCursor from './components/fluidCursor/index.vue';
-import CanvasClock from './components/CanvasClock.vue'
 
 export default {
   components: {
-    tab1,tab2,tab3,loader,homeright,typewriter,spline,FluidCursor,CanvasClock
+    tab1,tab2,tab3,loader,homeright,typewriter,spline,FluidCursor
   },
   setup() {
     const { xs,sm,md,lg,xl  } = useDisplay();
@@ -24,9 +23,6 @@ export default {
     return {
       isloading:false,
       isClearScreen: false,
-      formattedTime:"",
-      formattedDate:"",
-      weekday: '',
       configdata: config,
       dialog1: false,
       dialog2: false,
@@ -132,9 +128,6 @@ export default {
      };
 
     loadImage().then(() => {
-        this.formattedTime =  this.getFormattedTime(new Date());
-        this.formattedDate =  this.getFormattedDate(new Date())[0];
-        this.weekday = this.getFormattedDate(new Date())[1];
         setTimeout(() => {
           this.isloading = false;
         }, "500");          
@@ -144,10 +137,6 @@ export default {
           this.isloading = false;
         }, "100");  
       });
- 
-      setInterval(() => {
-        this.formattedTime =  this.getFormattedTime(new Date()) ;
-      }, 1000);
 
       await this.getMusicInfo();  //获取音乐数据
       this.setupAudioListener();  //设置 ended 事件监听器，当歌曲播放结束时自动调用 nextTrack 方法。
@@ -195,7 +184,7 @@ export default {
   },
   
   methods: {
-    getCookie,setMeta,getFormattedTime,getFormattedDate,dataConsole,
+    getCookie,setMeta,dataConsole,
 
     setMainProperty(imageurl){
       const root = document.documentElement;

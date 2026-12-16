@@ -129,55 +129,6 @@
                     :density="smAndDown? 'compact':'default'"
                     ></v-pagination>
                 </div>
-                <div v-if="item.value === 'tab-3'">
-                    <v-radio-group v-model="radios" inline>
-                        <template v-slot:label>
-                            <div class="mb-2 d-flex justify-space-between" style="width: 100%;align-items: center;">
-                                <div class="itemText"><strong :style="smAndDown?{'font-size':'13px'}:{}">{{ radios.title }}</strong></div>                              
-                            </div>                        
-                        </template>
-                        <v-row class="scroll-container">
-                            <v-col 
-                            :cols="type == 'mobile' ? 6:12" 
-                            :sm="type == 'mobile' ? 4:6" 
-                            :md="type == 'mobile' ? 3:4" 
-                            v-for="(item,towIndex) in paginatedWatchItems" 
-                            :key="towIndex" 
-                            class="d-flex justify-center"
-                        >
-                            <v-img 
-                            rounded="lg" 
-                            @click="radios = item" 
-                            style="cursor: pointer"
-                            :class="{'selected-item':radios === item }"
-                            :max-width="smAndDown ? (type == 'mobile' ? 100 : 200) : (type == 'mobile' ? 160 : 250)"
-                            :max-height="smAndDown ? (type == 'mobile' ? 170 : 120) : (type == 'mobile' ? 272 : 150)"
-                            cover
-                            :src="item.url"
-                            >
-                                <template v-slot:placeholder>
-                                    <v-row
-                                        align="center"
-                                        class="fill-height ma-0"
-                                        justify="center"
-                                    >
-                                        <v-progress-circular
-                                        color="grey-lighten-5"
-                                        indeterminate
-                                        ></v-progress-circular>
-                                    </v-row>
-                                </template>
-                                </v-img>
-                            </v-col>
-                        </v-row>
-                    </v-radio-group>
-                     <v-pagination
-                        v-model="currentWatchPage"
-                        :length="totalWatchPages"
-                        @input="updateWatchPage"
-                        :density="smAndDown? 'compact':'default'"
-                    />
-                </div>
             </v-tabs-window-item>
           </template>
         </v-tabs>
@@ -220,11 +171,9 @@ export default {
             background: {'pc':{},'mobile':{}},
             wallpaperPIC: null,
             wallpaperVD: null,
-            watchData: null,
             radios: {},
             currentVDPage: 1,
             currentPICPage: 1,
-            currentWatchPage: 1,
             itemsPerPage: 6, // 每页显示的item数量
             tab: null,
             tabs: [
@@ -237,11 +186,6 @@ export default {
                     icon: 'mdi-video-input-svideo',
                     text: '动态壁纸',
                     value: 'tab-2',
-                },
-                {
-                    text: '手表壁纸',
-                    value: 'tab-3',
-                    icon: 'mdi-watch-vibrate'
                 }
             ],
             staticType: [
@@ -257,7 +201,6 @@ export default {
         }
         this.wallpaperPIC = this.configdata.wallpaper.pic;
         this.wallpaperVD = this.configdata.wallpaper.video;
-        this.watchData = this.configdata.watchBgList;
         this.radios.title = "请选择壁纸";
     },
     watch: {
@@ -268,8 +211,6 @@ export default {
                 this.wallpaperPIC = this.configdata.wallpaper.pic;
             }else if(val == 'tab-2'){
                 this.wallpaperVD = this.configdata.wallpaper.video;
-            }else{
-                this.watchData = this.configdata.watchBgList;
             }
         }
     },
@@ -281,9 +222,6 @@ export default {
         totalPICPages() {
             return Math.ceil(this.wallpaperPIC.length / this.itemsPerPage);
         },
-        totalWatchPages() {
-            return Math.ceil(this.watchData.length / this.itemsPerPage);
-        },
         // 计算当前页显示的item
         paginatedPICItems(){
             const start = (this.currentPICPage - 1) * this.itemsPerPage;
@@ -294,11 +232,6 @@ export default {
             const start = (this.currentVDPage - 1) * this.itemsPerPage;
             const end = start + this.itemsPerPage;
             return this.wallpaperVD.slice(start, end);
-        },
-        paginatedWatchItems() {
-            const start = (this.currentWatchPage - 1) * this.itemsPerPage;
-            const end = start + this.itemsPerPage;
-            return this.watchData.slice(start, end);
         }
     },
     methods: {
@@ -310,31 +243,26 @@ export default {
                 this.snackbar = true;
                 return;
             }
-            if(this.radios.type === 'watch'){
-                this.redefault('setWatchBg',this.radios.url)
-            }else{
-                let leleodatabackground = this.getCookie("leleodatabackground");
-                delete this.radios.loaded;
-                if(this.type == 'mobile'){
-                    this.background.mobile.type= this.tab === 'tab-2'? 'video' : 'pic' ;
-                    this.background.mobile.datainfo = this.radios;
-                    if(leleodatabackground){
-                        this.background.pc = leleodatabackground.pc;
-                    }else{
-                        this.background.pc = this.configdata.background.pc;
-                    }
+            let leleodatabackground = this.getCookie("leleodatabackground");
+            delete this.radios.loaded;
+            if(this.type == 'mobile'){
+                this.background.mobile.type= this.tab === 'tab-2'? 'video' : 'pic' ;
+                this.background.mobile.datainfo = this.radios;
+                if(leleodatabackground){
+                    this.background.pc = leleodatabackground.pc;
                 }else{
-                    this.background.pc.type= this.tab === 'tab-2'? 'video' : 'pic';
-                    this.background.pc.datainfo = this.radios;
-                    if(leleodatabackground){
-                        this.background.mobile = leleodatabackground.mobile;
-                    }else{
-                        this.background.mobile = this.configdata.background.mobile;
-                    }
+                    this.background.pc = this.configdata.background.pc;
                 }
-                this.redefault('setBg',this.background)
+            }else{
+                this.background.pc.type= this.tab === 'tab-2'? 'video' : 'pic';
+                this.background.pc.datainfo = this.radios;
+                if(leleodatabackground){
+                    this.background.mobile = leleodatabackground.mobile;
+                }else{
+                    this.background.mobile = this.configdata.background.mobile;
+                }
             }
-           
+            this.redefault('setBg',this.background)
 
             this.loading2 = true
     
@@ -345,11 +273,8 @@ export default {
                 this.loading = false;
                 if(type === 'default'){
                     this.eraseCookie('leleodatabackground');
-                    this.eraseCookie('watchbg');
                 }else if(type === 'setBg'){
                     this.setCookie('leleodatabackground', bg,0.005);
-                }else if(type === 'setWatchBg'){
-                    this.setCookie('watchbg', {watch:bg},0.005);
                 }
                 location.reload();
             }, 800) 
@@ -363,9 +288,6 @@ export default {
         },
         updatePICPage(page) {
             this.currentPICPage = page;
-        },
-        updateWatchPage(page) {
-            this.currentWatchPage = page;
         },
         switchType(type,tabtype){
             if(tabtype == 'static'){

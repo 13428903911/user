@@ -16,96 +16,15 @@ const config = {
 		welcometitlecolor: "#FFFFFF", // 标题颜色 例： #7BFFC9
 	},
 
-	// 时钟配置
-	watchBgList: [
-		{ 
-			title: '创意文字', 
-			url: `${import.meta.env.VITE_IMG_CDN}/watch4.jpeg`,
-			type: 'watch'
-		 },
-		{
-			title: '银河',
-			url: `${import.meta.env.VITE_IMG_CDN}/watch3.jpeg`,
-			type: 'watch'
-		},
-		{
-			title: '摩天轮',
-			url: `${import.meta.env.VITE_IMG_CDN}/watch2.jpeg`,
-			type: 'watch'
-		},
-		{
-			title: '星空',
-			url: `${import.meta.env.VITE_IMG_CDN}/watch1.jpeg`,
-			type: 'watch'
-		},
-		{
-			title: '星空',
-			url: `${import.meta.env.VITE_IMG_CDN}/watch5.jpeg`,
-			type: 'watch'
-		},
-		{
-			title: '星空',
-			url: `${import.meta.env.VITE_IMG_CDN}/watch6.jpg`,
-			type: 'watch'
-		},
-		{
-			title: '星空',
-			url: `${import.meta.env.VITE_IMG_CDN}/watch7.jpeg`,
-			type: 'watch'
-		},
-		{
-			title: '星空',
-			url: `${import.meta.env.VITE_IMG_CDN}/watch8.png`,
-			type: 'watch'
-		},
-		{
-			title: '星空',
-			url: `${import.meta.env.VITE_IMG_CDN}/watch9.jpeg`,
-			type: 'watch'
-		},
-		{
-			title: '星空',
-			url: `${import.meta.env.VITE_IMG_CDN}/watch10.jpeg`,
-			type: 'watch'
-		}
-	],
-	watchConfig:{
-		bgColor: '', // 背景色 - 始终显示
-/*  		 bgGradient: {
-			type: 'linear', // 渐变类型：linear（线性）或 radial（径向）
-			angle: 135, // 线性渐变的角度RGB(75, 28, 68)
-			colors: [
-				{ color: 'rgba(24, 28, 48, 0.8)', position: 0 },    // 起始颜色
-				{ color: 'rgba(55, 50, 97, 0.8)', position: 0.5 },  // 中间颜色
-				{ color: 'rgba(75, 28, 68, 0.6)', position: 1 }     // 结束颜色
-			]
-		},  */
-		faceColor: 'rgba(42, 33, 106,0.8)', // 圆形颜色
-		faceImage: `${import.meta.env.VITE_IMG_CDN}/watch4.jpeg`, // 圆形背景图
-		faceImageOpacity: 0.8, // 圆形背景图透明度
-		showBackgroundCircle: true,
-		hourColor: '#FFFFFF', // 时钟颜色
-		minuteColor: '#FFFFFF', // 分钟颜色
-		secondColor: '#f00', // 秒针颜色
-		textColor: '#2c3e50', // 文字颜色
-		majorTickColor: '#FFFFFF', // 大刻度颜色
-		minorTickColor: '#E5E5E5', // 小刻度颜色
-		centerDotColor: '#f00', // 中心点颜色
-		showBackgroundCircle: true, // 不显示背景圆
-		backgroundBlur: 1, // 背景模糊程度
-		backgroundOpacity: 0.8, // 背景透明度
-		backgroundBrightness: 1,
-		weatherCity: '深圳', // 或者 'beijing'
-    showWeather: true, // 显示天气
-    autoUpdateWeather: true, // 自动更新天气
-    updateInterval: 30 // 30分钟更新一次
-	},
-
 	brightness: 85, // 背景亮度 --%
 	blur: 5, // 毛玻璃模糊效果
 
 	// 我的标签
-	tags: ['默然担当', '心思细腻', '待人温和', '言出必行', '偶有幽默', '少言务实', '理性思考'],
+	tags: [
+		{ icon: 'mdi-code-tags', text: '前端开发', color: '#5eead4' },
+		{ icon: 'mdi-map-marker', text: '深圳', color: '#a78bfa' },
+		{ icon: 'mdi-heart', text: '热爱技术', color: '#f9a8d4' },
+	],
 
 	// 默认背景壁纸
 	background: {
@@ -114,7 +33,7 @@ const config = {
 			"datainfo":{
 				"title": "书房夜晚", 
 				"preview": `${import.meta.env.VITE_IMG_CDN}/shufnag-image-pre.webp`, 
-				"url":`${import.meta.env.VITE_IMG_CDN}/shufang-image.png` 
+				"url":`${import.meta.env.VITE_IMG_CDN}/霓虹月下的未来城市露台.png` 
       },
 		},
 		"mobile": {   //移动端
@@ -306,6 +225,16 @@ const config = {
 			text: "在本站打开独立对话页，和通义千问聊聊技术、文案或日常问题；支持连续追问，发送后会有加载提示。需在本机配置 API Key（.env.local）。",
 			url: "?page=ai-chat",
 			openSameTab: true,
+			show: false
+		},
+		{
+			go: "🌌 启程",
+			img: "/user-img/universe-cover.jpg",
+			threeUrl: "/user-img/universe-3d.png",
+			title: "宇宙漫游",
+			subtitle: "「穿越星海，去宇宙深处看看」",
+			text: "系好安全带，下一站是星辰大海。在这里漫游发光的星球、穿过星环与星云，把烦恼留在地球轨道之外。宇宙很大，偶尔迷路也算浪漫。",
+			url: "https://zaiyong.top/universe",
 			show: false
 		}
 	],

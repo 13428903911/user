@@ -1,8 +1,10 @@
 <template>
   <div>
     <!-- 欢迎文字 -->
-    <div :style="xs || sm ? {'display': 'none'} : {'font-size': '4rem'}" class="leleo-left-welcome">
-      {{ configdata.welcometitle }}
+    <div :style="xs || sm ? {'display': 'none'} : {'font-size': '3.6rem', 'margin-top': '1rem', 'margin-bottom': '1.5rem'}" class="leleo-left-welcome leleo-welcome">
+      <span class="welcome-prefix">{{ welcomeParts.prefix }}</span>
+      <span class="welcome-name">{{ welcomeParts.name }}</span>
+      <span class="welcome-emoji">👋</span>
     </div>
 
     <!-- 搜索区 + 时间卡片 -->
@@ -58,10 +60,7 @@
     </v-row>
 
     <!-- 项目卡片 -->
-    <v-chip class="mt-3 ml-3 mb-3" prepend-icon="mdi-webhook" size="large" style="color: var(--leleo-vcard-color)">
-      功能入口
-    </v-chip>
-    <v-container>
+    <v-container class="project-card-container">
       <v-row>
         <v-col
           v-for="(item, key) in projectcards"
@@ -74,10 +73,11 @@
           class="loop-list preserve-3d"
         >
          <img
-            v-if="!xs && !sm"
+            v-if="!xs && !sm && item.threeUrl"
             :src="item.threeUrl"
             :class="[
               'card-img',
+              item.threeBlend && 'card-img-blend',
               xs && 'card-img-xs',
               sm && 'card-img-sm',
               md && 'card-img-md',
@@ -85,7 +85,7 @@
               xl && 'card-img-xl'
             ]"
           />
-          <v-card class="preserve-3d-text">
+          <v-card class="preserve-3d-text project-card">
             <v-img
               aspect-ratio="1.7778"
               :src="item.img"
@@ -150,8 +150,6 @@ const { xs, sm, md,lg,xl  } = useDisplay()
 // --- 接收 props ---
 const props = defineProps({
   configdata: Object,
-  formattedTime: String,
-  formattedDate: String,
   projectcards: Array
 })
 
@@ -171,6 +169,19 @@ const tiltCard = ref('')
 const isUrl = computed(() => {
   const str = searchQuery.value.trim()
   return isLikelyUrl(str)
+})
+
+const welcomeParts = computed(() => {
+  const title = props.configdata?.welcometitle || ''
+  const lastSpace = title.lastIndexOf(' ')
+  if (lastSpace <= 0) return { prefix: title, name: '' }
+  const beforeLast = title.slice(0, lastSpace)
+  const secondLastSpace = beforeLast.lastIndexOf(' ')
+  if (secondLastSpace <= 0) return { prefix: title, name: '' }
+  return {
+    prefix: title.slice(0, secondLastSpace + 1),
+    name: title.slice(secondLastSpace + 1),
+  }
 })
 
 // --- 方法 ---
@@ -251,6 +262,27 @@ onMounted(async () => {
   transform-style: preserve-3d;
   perspective: 800px;
 }
+.project-card-container{
+  padding: 0 8px !important;
+}
+.project-card{
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px !important;
+  overflow: hidden;
+}
+.project-card :deep(.v-img){
+  flex-shrink: 0;
+}
+.project-card .v-card-subtitle{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.project-card .v-card-actions{
+  margin-top: auto;
+}
 .card-img{
   width: 100%;
   height: 200px;
@@ -261,6 +293,10 @@ onMounted(async () => {
   z-index: 1;
   transform: translateZ(50px);
   transition: transform 0.3s ease;
+  pointer-events: none;
+}
+.card-img-blend{
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.55));
 }
 .preserve-3d:hover .card-img{
   transform: translateZ(150px) !important;
